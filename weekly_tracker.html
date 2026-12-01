@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly boss drops tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #171821;
+            color: #e8e8f0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c5a6ff;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #c5a6ff;
+            border-bottom: 1px solid #414154;
+            padding-bottom: 12px;
+        }
+
+        .container {
+    		display: flex;
+    		justify-content: center;
+		align-items: flex-start;
+    		gap: 40px;
+    		max-width: 1100px;
+    		margin: auto;
+	}
+
+        .panel {
+            flex: 1;
+            min-width: 0;
+            padding: 25px;
+            background: #222330;
+            border: 1px solid #38394b;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0004;
+        }
+
+        /* Entradas */
+
+        .inputs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 190px repeat(3, minmax(0, 1fr));
+            align-items: center;
+            gap: 8px;
+            height: 44px;
+            min-height: 44px;
+            position: relative;
+        }
+
+        .input-row label {
+            width: auto;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .boss-image {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 1px solid #5b5272;
+            background: #171821;
+        }
+
+        .boss-image-fallback {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #393149;
+            color: #d0b5ff;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .drop-input-wrap {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            height: 36px;
+        }
+
+        .drop-image {
+            position: absolute;
+            z-index: 1;
+            left: 6px;
+            top: 6px;
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            cursor: help;
+        }
+
+        .drop-image-fallback {
+            position: absolute;
+            z-index: 1;
+            left: 7px;
+            top: 8px;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background: #393149;
+            color: #d0b5ff;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .input-row input {
+            width: 100%;
+            min-width: 0;
+            height: 36px;
+            padding: 8px 8px 8px 36px;
+            background: #171821;
+            border: 1px solid #494a60;
+            border-radius: 6px;
+            color: white;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-row input:focus {
+            border-color: #a985f5;
+        }
+
+        .input-row input::placeholder {
+            color: #77788c;
+        }
+
+        .error {
+            position: absolute;
+            left: 198px;
+            top: calc(100% - 2px);
+            width: calc(100% - 198px);
+            color: #ff7777;
+            font-size: 12px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .error:empty {
+            display: none;
+        }
+
+        /* Resultados */
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .result-item {
+            display: grid;
+            grid-template-columns: minmax(110px, 1fr) 100px 45px;
+            align-items: center;
+            gap: 10px;
+            height: 44px;
+            min-height: 44px;
+            padding: 8px 12px;
+            background: #2b2c3c;
+            border-radius: 7px;
+            border-left: 3px solid #a985f5;
+            font-size: 14px;
+        }
+
+        .result-name {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-name .boss-name-text {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-drops {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #b5b5c8;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .result-drop-unit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .result-drop-image {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+
+	.result-total {
+    		color: #d0b5ff;
+		font-weight: bold;
+    		text-align: right;
+    		font-size: 20px;
+	}
+
+        /* Três prioridades de farm */
+
+        .result-item.priority-1 {
+            background: #263d32;
+            border-left-color: #55cf8b;
+        }
+
+        .result-item.priority-1 .result-total {
+            color: #70e5a4;
+        }
+
+        .result-item.priority-2 {
+            background: #3b3628;
+            border-left-color: #e6bd61;
+        }
+
+        .result-item.priority-2 .result-total {
+            color: #f0cf7b;
+        }
+
+        .result-item.priority-3 {
+            background: #39313b;
+            border-left-color: #c18bdc;
+        }
+
+        .result-item.priority-3 .result-total {
+            color: #d5a5ec;
+        }
+
+        /* Erros */
+
+        .result-item.invalid {
+            border-left-color: #ff7777;
+        }
+
+        .result-item.invalid .result-total {
+            color: #ff9999;
+        }
+
+        /* Menu de backup (oculto até ser aberto) */
+        .toolbar {
+            max-width: 1100px;
+            margin: -18px auto 22px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .backup-trigger, .backup-action {
+            border: 1px solid #66558a;
+            border-radius: 7px;
+            padding: 9px 14px;
+            background: #302943;
+            color: #eadfff;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .backup-trigger:hover, .backup-action:hover {
+            background: #41345b;
+        }
+
+        .backup-menu[hidden] {
+            display: none;
+        }
+
+        .backup-menu {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            padding: 18px;
+            background: #222330;
+            border: 1px solid #66558a;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px #0006;
+        }
+
+        .backup-menu h2 {
+            margin-top: 0;
+        }
+
+        .backup-menu p {
+            color: #b5b5c8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .backup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .backup-status {
+            min-height: 18px;
+            margin-top: 12px;
+            color: #9fe0b7;
+            font-size: 12px;
+        }
+
+        .backup-status.error {
+            color: #ff9999;
+        }
+
+        #importFile {
+            display: none;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 850px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .panel {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .input-row {
+                grid-template-columns: 150px repeat(3, minmax(0, 1fr));
+            }
+            .error {
+                left: 158px;
+                width: calc(100% - 158px);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .input-row {
+                grid-template-columns: minmax(0, 1fr);
+                height: auto;
+                min-height: 44px;
+                gap: 6px;
+            }
+
+            .input-row label {
+                white-space: normal;
+            }
+
+            .input-row input {
+                min-width: 0;
+            }
+
+            .error {
+                position: static;
+                width: 100%;
+            }
+
+            .result-item {
+                grid-template-columns: minmax(0, 1fr) 90px 35px;
+                gap: 5px;
+                padding: 10px 8px;
+            }
+
+            .result-name {
+                overflow-wrap: anywhere;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Contagem de Drops dos Chefes</h1>
+
+    <div class="toolbar">
+        <button type="button" class="backup-trigger" id="backupToggle"
+                aria-expanded="false" aria-controls="backupMenu">Dados / Backup</button>
+    </div>
+
+    <section class="backup-menu" id="backupMenu" hidden>
+        <h2>Gerenciar dados</h2>
+        <p>Os valores são salvos automaticamente neste navegador. Use o backup para guardar uma cópia ou transferir seus dados para outro dispositivo.</p>
+        <div class="backup-actions">
+            <button type="button" class="backup-action" id="exportBackup">Exportar backup</button>
+            <button type="button" class="backup-action" id="importBackup">Importar backup</button>
+            <input type="file" id="importFile" accept=".json,application/json">
+            <button type="button" class="backup-action" id="closeBackup">Fechar</button>
+        </div>
+        <div class="backup-status" id="backupStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <main class="container">
+
+        <!-- Entradas -->
+        <section class="panel">
+            <h2>Entradas</h2>
+
+            <div id="inputs" class="inputs-list"></div>
+        </section>
+
+        <!-- Resultados -->
+        <section class="panel">
+            <h2>Resultado</h2>
+            <div id="resultado" class="results-list"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const names = [
+            "Dvalin",
+            "Boreas",
+            "Childe",
+            "Azhdaha",
+            "Signora",
+            "Shogun",
+            "Scaramouche",
+            "Apep",
+            "Narwhal",
+            "Arlecchino",
+            "Lorde do Fogo (dragão)",
+            "Xadrez",
+            "The Doctor",
+            "Il Dottore"
+        ];
+
+        // URLs diretas e fixas das miniaturas dos chefes (GenshinDB).
+        // Não há busca dinâmica: cada endereço está definido aqui no HTML.
+        const bossImages = [
+            "https://genshindb.com/icons/UI_MonsterIcon_Dvalin.png",                  // Dvalin
+            "https://genshindb.com/icons/UI_MonsterIcon_LupiBoreas.png",               // Boreas
+            "https://genshindb.com/icons/UI_MonsterIcon_Tartaglia.png",                // Childe
+            "https://genshindb.com/icons/UI_MonsterIcon_Dahaka.png",                   // Azhdaha
+            "https://genshindb.com/icons/UI_MonsterIcon_LaSignora.png",                // Signora
+            "https://genshindb.com/icons/UI_MonsterIcon_Shougun_Mitakenarukami.png",   // Shogun
+            "https://genshindb.com/icons/UI_MonsterIcon_Nada.png",                     // Scaramouche
+            "https://genshindb.com/icons/UI_MonsterIcon_Apep.png",                     // Apep
+            "https://genshindb.com/icons/UI_MonsterIcon_Ptahur_Devourer.png",           // Narwhal
+            "https://genshindb.com/icons/UI_MonsterIcon_Nihil.png",                     // Arlecchino
+            "https://genshindb.com/icons/UI_MonsterIcon_TheAbyssXiuhcoatl.png",         // Lorde do Fogo
+            "https://genshindb.com/icons/UI_MonsterIcon_GiantChess.png",                // Xadrez
+            "https://genshindb.com/icons/UI_MonsterIcon_DrData.png",                   // The Doctor
+            "https://genshindb.com/icons/UI_MonsterIcon_Dotorre_Moon.png"              // Il Dottore
+        ];
+
+        // Ícones fixos dos três materiais de talento de cada chefe semanal.
+        // As URLs são estáticas; não há consulta dinâmica.
+        // Para os dois nomes ainda sem trio de materiais confirmado, o campo mostra "?".
+        const dropMaterials = [
+            [
+                { name: "Dvalin's Plume", url: "https://genshindb.com/icons/UI_ItemIcon_113003.png" },
+                { name: "Dvalin's Claw",  url: "https://genshindb.com/icons/UI_ItemIcon_113004.png" },
+                { name: "Dvalin's Sigh",  url: "https://genshindb.com/icons/UI_ItemIcon_113005.png" }
+            ],
+            [
+                { name: "Tail of Boreas",          url: "https://genshindb.com/icons/UI_ItemIcon_113006.png" },
+                { name: "Ring of Boreas",          url: "https://genshindb.com/icons/UI_ItemIcon_113007.png" },
+                { name: "Spirit Locket of Boreas", url: "https://genshindb.com/icons/UI_ItemIcon_113008.png" }
+            ],
+            [
+                { name: "Tusk of Monoceros Caeli", url: "https://genshindb.com/icons/UI_ItemIcon_113013.png" },
+                { name: "Shard of a Foul Legacy",  url: "https://genshindb.com/icons/UI_ItemIcon_113014.png" },
+                { name: "Shadow of the Warrior",   url: "https://genshindb.com/icons/UI_ItemIcon_113015.png" }
+            ],
+            [
+                { name: "Dragon Lord's Crown", url: "https://genshindb.com/icons/UI_ItemIcon_113017.png" },
+                { name: "Bloodjade Branch",    url: "https://genshindb.com/icons/UI_ItemIcon_113018.png" },
+                { name: "Gilded Scale",        url: "https://genshindb.com/icons/UI_ItemIcon_113019.png" }
+            ],
+            [
+                { name: "Molten Moment",      url: "https://genshindb.com/icons/UI_ItemIcon_113025.png" },
+                { name: "Hellfire Butterfly", url: "https://genshindb.com/icons/UI_ItemIcon_113026.png" },
+                { name: "Ashen Heart",        url: "https://genshindb.com/icons/UI_ItemIcon_113027.png" }
+            ],
+            [
+                { name: "Mudra of the Malefic General", url: "https://genshindb.com/icons/UI_ItemIcon_113032.png" },
+                { name: "Tears of the Calamitous God",  url: "https://genshindb.com/icons/UI_ItemIcon_113033.png" },
+                { name: "The Meaning of Aeons",         url: "https://genshindb.com/icons/UI_ItemIcon_113034.png" }
+            ],
+            [
+                { name: "Puppet Strings",   url: "https://genshindb.com/icons/UI_ItemIcon_113041.png" },
+                { name: "Mirror of Mushin", url: "https://genshindb.com/icons/UI_ItemIcon_113042.png" },
+                { name: "Daka's Bell",      url: "https://genshindb.com/icons/UI_ItemIcon_113043.png" }
+            ],
+            [
+                { name: "Worldspan Fern",        url: "https://genshindb.com/icons/UI_ItemIcon_113046.png" },
+                { name: "Primordial Greenbloom", url: "https://genshindb.com/icons/UI_ItemIcon_113047.png" },
+                { name: "Everamber",             url: "https://genshindb.com/icons/UI_ItemIcon_113048.png" }
+            ],
+            [
+                { name: "Lightless Silk String",          url: "https://genshindb.com/icons/UI_ItemIcon_113054.png" },
+                { name: "Lightless Eye of the Maelstrom", url: "https://genshindb.com/icons/UI_ItemIcon_113055.png" },
+                { name: "Lightless Mass",                 url: "https://genshindb.com/icons/UI_ItemIcon_113056.png" }
+            ],
+            [
+                { name: "Fading Candle",       url: "https://genshindb.com/icons/UI_ItemIcon_113060.png" },
+                { name: "Silken Feather",      url: "https://genshindb.com/icons/UI_ItemIcon_113061.png" },
+                { name: "Denial and Judgment", url: "https://genshindb.com/icons/UI_ItemIcon_113062.png" }
+            ],
+            [
+                { name: "Eroded Horn",          url: "https://genshindb.com/icons/UI_ItemIcon_113068.png" },
+                { name: "Eroded Sunfire",       url: "https://genshindb.com/icons/UI_ItemIcon_113069.png" },
+                { name: "Eroded Scale-Feather", url: "https://genshindb.com/icons/UI_ItemIcon_113070.png" }
+            ],
+            [
+                { name: "Ascended Sample: Knight", url: "https://genshindb.com/icons/UI_ItemIcon_113073.png" },
+                { name: "Ascended Sample: Rook",   url: "https://genshindb.com/icons/UI_ItemIcon_113074.png" },
+                { name: "Ascended Sample: Queen",  url: "https://genshindb.com/icons/UI_ItemIcon_113075.png" }
+            ],
+            [
+                { name: "Mask of the Virtuous Doctor", url: "https://genshindb.com/icons/UI_ItemIcon_113081.png" },
+                { name: "Madman's Restraint",          url: "https://genshindb.com/icons/UI_ItemIcon_113082.png" },
+                { name: "Elixir of the Heretic",       url: "https://genshindb.com/icons/UI_ItemIcon_113083.png" }
+            ],
+            [
+                { name: "Counterfeit Resin",       url: "https://genshindb.com/icons/UI_ItemIcon_113087.png" },
+                { name: "Twisted Withered Branch", url: "https://genshindb.com/icons/UI_ItemIcon_113088.png" },
+                { name: "Profaned Sprout",         url: "https://genshindb.com/icons/UI_ItemIcon_113089.png" }
+            ]
+        ];
+
+        // Nomes oficiais dos chefes e seus três materiais semanais.
+        // O texto aparece na dica ao passar o mouse sobre o retrato do chefe.
+        const bossOfficialInfo = [
+            { boss: "Stormterror Dvalin" },
+            { boss: "Lupus Boreas, Dominator of Wolves" },
+            { boss: "Childe" },
+            { boss: "Azhdaha" },
+            { boss: "La Signora" },
+            { boss: "Magatsu Mitake Narukami no Mikoto" },
+            { boss: "Shouki no Kami, the Prodigal" },
+            { boss: "Guardian of Apep's Oasis" },
+            { boss: "All-Devouring Narwhal" },
+            { boss: "The Knave" },
+            { boss: "Lord of Eroded Primal Fire" },
+            { boss: "The Game Before the Gate" },
+            { boss: "The Doctor" },
+            { boss: "Exalted Master of the Heretical Path (Il Dottore)" }
+        ];
+
+        function criarImagemDrop(bossIndex, dropIndex, className = "drop-image") {
+            const material = dropMaterials[bossIndex]?.[dropIndex];
+            if (!material?.url) {
+                const fallback = document.createElement("span");
+                fallback.className = "drop-image-fallback";
+                fallback.textContent = "?";
+                fallback.title = material?.name || `Drop ${dropIndex + 1}`;
+                fallback.setAttribute("aria-label", fallback.title);
+                return fallback;
+            }
+
+            const img = document.createElement("img");
+            img.className = className;
+            img.src = material.url;
+            img.alt = material.name;
+            img.title = material.name;
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+            img.addEventListener("error", () => {
+                const fallback = document.createElement("span");
+                fallback.className = "drop-image-fallback";
+                fallback.textContent = "?";
+                fallback.title = material.name;
+                img.replaceWith(fallback);
+            }, { once: true });
+            return img;
+        }
+
+        function criarImagemChefe(index, className = "boss-image") {
+            const img = document.createElement("img");
+            const officialInfo = bossOfficialInfo[index];
+            const tooltip = officialInfo?.boss || names[index];
+
+            img.className = className;
+            img.src = bossImages[index];
+            img.alt = officialInfo?.boss || names[index];
+            img.title = tooltip;
+            img.setAttribute("aria-label", tooltip);
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+            img.addEventListener("error", () => {
+                const fallback = document.createElement("span");
+                fallback.className = "boss-image-fallback";
+                fallback.textContent = names[index].split(/\s+/).map(part => part[0]).join("").slice(0, 3).toUpperCase();
+                fallback.title = tooltip;
+                fallback.setAttribute("aria-label", tooltip);
+                img.replaceWith(fallback);
+            }, { once: true });
+            return img;
+        }
+
+        const inputsContainer = document.getElementById("inputs");
+        const resultado = document.getElementById("resultado");
+
+        const STORAGE_KEY = "genshin-weekly-boss-drops-v1";
+
+        // Cria os campos de entrada
+        names.forEach((name, index) => {
+            const div = document.createElement("div");
+            div.className = "input-row";
+
+            const label = document.createElement("label");
+            label.appendChild(criarImagemChefe(index));
+            const labelText = document.createElement("span");
+            labelText.textContent = name + ":";
+            label.appendChild(labelText);
+
+            const quantities = [];
+
+            // Cria um campo individual para cada drop
+            for (let j = 0; j < 3; j++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "drop-input-wrap";
+                const dropIcon = criarImagemDrop(index, j);
+                const dropName = dropMaterials[index]?.[j]?.name || `Drop ${j + 1}`;
+                dropIcon.title = dropName;
+                dropIcon.setAttribute("aria-label", dropName);
+                wrapper.title = dropName;
+                wrapper.appendChild(dropIcon);
+
+                const input = document.createElement("input");
+                input.type = "text";
+                input.id = `chefe-${index}-${j}`;
+                input.autocomplete = "off";
+                input.placeholder = `Drop ${j + 1}`;
+                input.inputMode = "numeric";
+		input.type = "number";
+                input.setAttribute("aria-label", `${name} - ${dropMaterials[index]?.[j]?.name || `Drop ${j + 1}`}`);
+                input.addEventListener("input", () => {
+                    calcular();
+                    salvarDados();
+                });
+
+                wrapper.appendChild(input);
+                quantities.push(wrapper);
+                div.appendChild(wrapper);
+            }
+
+            const error = document.createElement("span");
+            error.id = `erro-${index}`;
+            error.className = "error";
+
+            div.insertBefore(label, quantities[0]);
+            div.appendChild(error);
+
+            inputsContainer.appendChild(div);
+        });
+
+        function coletarDados() {
+            const values = {};
+            names.forEach((name, index) => {
+                values[name] = [];
+                for (let j = 0; j < 3; j++) {
+                    values[name].push(
+                        document.getElementById(`chefe-${index}-${j}`).value
+                    );
+                }
+            });
+            return {
+                version: 1,
+                savedAt: new Date().toISOString(),
+                values
+            };
+        }
+
+        function salvarDados() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(coletarDados()));
+                return true;
+            } catch (error) {
+                mostrarStatus("Não foi possível salvar neste navegador. Exporte um backup para não perder os dados.", true);
+                return false;
+            }
+        }
+
+        function carregarDadosSalvos() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (!data || data.version !== 1 || !data.values || typeof data.values !== "object") {
+                    throw new Error("Formato de dados inválido.");
+                }
+
+                names.forEach((name, index) => {
+                    const row = data.values[name];
+                    if (!Array.isArray(row)) return;
+                    for (let j = 0; j < 3; j++) {
+                        const value = row[j] == null ? "" : String(row[j]);
+                        document.getElementById(`chefe-${index}-${j}`).value = value;
+                    }
+                });
+            } catch (error) {
+                console.warn("Não foi possível recuperar os dados salvos:", error);
+            }
+        }
+
+        function mostrarStatus(message, isError = false) {
+            const status = document.getElementById("backupStatus");
+            if (!status) return;
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        // Restaura os valores antes de calcular o resultado inicial.
+        carregarDadosSalvos();
+
+        function calcular() {
+            const items = [];
+
+            for (let i = 0; i < names.length; i++) {
+                const error = document.getElementById(`erro-${i}`);
+
+                const values = [];
+
+                for (let j = 0; j < 3; j++) {
+                    values.push(
+                        document.getElementById(`chefe-${i}-${j}`)
+                            .value.trim()
+                    );
+                }
+
+                let quantities = [];
+                let invalid = false;
+
+                // Campos vazios equivalem a zero
+                if (values.every(value => value === "")) {
+                    quantities = [0, 0, 0];
+                    error.textContent = "";
+                } else {
+                    const valid = values.every(
+                        value => value === "" || /^\d+$/.test(value)
+                    );
+
+                    if (!valid) {
+                        error.textContent =
+                            "Informe números inteiros não negativos!";
+
+                        quantities = values.map(value =>
+                            /^\d+$/.test(value) ? Number(value) : 0
+                        );
+
+                        invalid = true;
+                    } else {
+                        quantities = values.map(
+                            value => value === "" ? 0 : Number(value)
+                        );
+
+                        error.textContent = "";
+                    }
+                }
+
+                const total = quantities.reduce(
+                    (sum, value) => sum + value, 0
+                );
+
+                items.push({
+                    name: names[i],
+                    total: total,
+                    items: quantities,
+                    invalid: invalid
+                });
+            }
+
+            // Ordenação crescente
+            items.sort((a, b) => a.total - b.total);
+
+            // Atualiza os resultados
+            resultado.innerHTML = "";
+
+            items.forEach((item, index) => {
+                const div = document.createElement("div");
+
+                div.className = "result-item";
+
+                // Destaca os três primeiros
+                if (index < 3) {
+                    div.classList.add(`priority-${index + 1}`);
+                }
+
+                if (item.invalid) {
+                    div.classList.add("invalid");
+                }
+
+                const name = document.createElement("span");
+                name.className = "result-name";
+                const originalIndex = names.indexOf(item.name);
+                name.appendChild(criarImagemChefe(originalIndex));
+                const nameText = document.createElement("span");
+                nameText.className = "boss-name-text";
+                nameText.textContent = item.name;
+                name.appendChild(nameText);
+
+                const drops = document.createElement("span");
+                drops.className = "result-drops";
+                item.items.forEach((quantity, dropIndex) => {
+                    const unit = document.createElement("span");
+                    unit.className = "result-drop-unit";
+                    const icon = criarImagemDrop(originalIndex, dropIndex, "result-drop-image");
+                    unit.appendChild(icon);
+                    const count = document.createElement("span");
+                    count.textContent = quantity;
+                    unit.appendChild(count);
+                    unit.title = dropMaterials[originalIndex]?.[dropIndex]?.name || `Drop ${dropIndex + 1}`;
+                    drops.appendChild(unit);
+                });
+
+                const total = document.createElement("span");
+                total.className = "result-total";
+                total.textContent = item.total;
+
+                div.appendChild(name);
+                div.appendChild(drops);
+                div.appendChild(total);
+
+                resultado.appendChild(div);
+            });
+        }
+
+        // Menu de exportação e importação: fica oculto até o usuário abrir.
+        const backupMenu = document.getElementById("backupMenu");
+        const backupToggle = document.getElementById("backupToggle");
+
+        function alternarMenuBackup(aberto) {
+            backupMenu.hidden = !aberto;
+            backupToggle.setAttribute("aria-expanded", String(aberto));
+            if (aberto) mostrarStatus("");
+        }
+
+        backupToggle.addEventListener("click", () => {
+            alternarMenuBackup(backupMenu.hidden);
+        });
+
+        document.getElementById("closeBackup").addEventListener("click", () => {
+            alternarMenuBackup(false);
+        });
+
+        document.getElementById("exportBackup").addEventListener("click", () => {
+            try {
+                const backup = coletarDados();
+                const blob = new Blob(
+                    [JSON.stringify(backup, null, 2)],
+                    { type: "application/json" }
+                );
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = `backup-drops-genshin-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                mostrarStatus("Backup exportado com sucesso.");
+            } catch (error) {
+                mostrarStatus("Não foi possível exportar o backup.", true);
+            }
+        });
+
+        const importFile = document.getElementById("importFile");
+
+        document.getElementById("importBackup").addEventListener("click", () => {
+            importFile.click();
+        });
+
+        importFile.addEventListener("change", async () => {
+            const file = importFile.files && importFile.files[0];
+            if (!file) return;
+
+            try {
+                const data = JSON.parse(await file.text());
+                if (!data || data.version !== 1 || !data.values || typeof data.values !== "object") {
+                    throw new Error("Formato de backup não reconhecido.");
+                }
+
+                // Valida tudo antes de alterar os campos.
+                const normalized = {};
+                for (const name of names) {
+                    const row = data.values[name];
+                    if (!Array.isArray(row) || row.length !== 3) {
+                        throw new Error(`Dados ausentes ou inválidos para ${name}.`);
+                    }
+                    normalized[name] = row.map(value => {
+                        if (value === "" || value == null) return "";
+                        const textValue = String(value);
+                        if (!/^\\d+$/.test(textValue)) {
+                            throw new Error(`Quantidade inválida em ${name}.`);
+                        }
+                        return textValue;
+                    });
+                }
+
+                names.forEach((name, index) => {
+                    for (let j = 0; j < 3; j++) {
+                        document.getElementById(`chefe-${index}-${j}`).value = normalized[name][j];
+                    }
+                });
+
+                calcular();
+                if (salvarDados()) {
+                    mostrarStatus("Backup importado e salvo neste navegador.");
+                } else {
+                    mostrarStatus("Backup importado, mas não foi possível salvar automaticamente.", true);
+                }
+            } catch (error) {
+                mostrarStatus(`Falha ao importar: ${error.message}`, true);
+            } finally {
+                importFile.value = "";
+            }
+        });
+
+        // Resultado inicial
+        calcular();
+
+    </script>
+
+</body>
+</html>
