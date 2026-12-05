@@ -1,0 +1,590 @@
+[
+  {
+    "id": 113003,
+    "nome": "Dvalin's Plume",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113003",
+    "drops": [
+      {
+        "chefeId": 29010101,
+        "origem": "droppedBy",
+        "evidencia": "Stormterror"
+      }
+    ]
+  },
+  {
+    "id": 113004,
+    "nome": "Dvalin's Claw",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113004",
+    "drops": [
+      {
+        "chefeId": 29010101,
+        "origem": "droppedBy",
+        "evidencia": "Stormterror"
+      }
+    ]
+  },
+  {
+    "id": 113005,
+    "nome": "Dvalin's Sigh",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113005",
+    "drops": [
+      {
+        "chefeId": 29010101,
+        "origem": "droppedBy",
+        "evidencia": "Stormterror"
+      }
+    ]
+  },
+  {
+    "id": 113006,
+    "nome": "Tail of Boreas",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113006",
+    "drops": [
+      {
+        "chefeId": 29020101,
+        "origem": "droppedBy",
+        "evidencia": "Lupus Boreas, Dominator of Wolves"
+      }
+    ]
+  },
+  {
+    "id": 113007,
+    "nome": "Ring of Boreas",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113007",
+    "drops": [
+      {
+        "chefeId": 29020101,
+        "origem": "droppedBy",
+        "evidencia": "Lupus Boreas, Dominator of Wolves"
+      }
+    ]
+  },
+  {
+    "id": 113008,
+    "nome": "Spirit Locket of Boreas",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113008",
+    "drops": [
+      {
+        "chefeId": 29020101,
+        "origem": "droppedBy",
+        "evidencia": "Lupus Boreas, Dominator of Wolves"
+      }
+    ]
+  },
+  {
+    "id": 113013,
+    "nome": "Tusk of Monoceros Caeli",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113013",
+    "drops": [
+      {
+        "chefeId": 29030101,
+        "origem": "droppedBy",
+        "evidencia": "Childe"
+      }
+    ]
+  },
+  {
+    "id": 113014,
+    "nome": "Shard of a Foul Legacy",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113014",
+    "drops": [
+      {
+        "chefeId": 29030101,
+        "origem": "droppedBy",
+        "evidencia": "Childe"
+      }
+    ]
+  },
+  {
+    "id": 113015,
+    "nome": "Shadow of the Warrior",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113015",
+    "drops": [
+      {
+        "chefeId": 29030101,
+        "origem": "droppedBy",
+        "evidencia": "Childe"
+      }
+    ]
+  },
+  {
+    "id": 113017,
+    "nome": "Dragon Lord's Crown",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113017",
+    "drops": [
+      {
+        "chefeId": 29040101,
+        "origem": "droppedBy",
+        "evidencia": "Azhdaha"
+      }
+    ]
+  },
+  {
+    "id": 113018,
+    "nome": "Bloodjade Branch",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113018",
+    "drops": [
+      {
+        "chefeId": 29040101,
+        "origem": "droppedBy",
+        "evidencia": "Azhdaha"
+      }
+    ]
+  },
+  {
+    "id": 113019,
+    "nome": "Gilded Scale",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113019",
+    "drops": [
+      {
+        "chefeId": 29040101,
+        "origem": "droppedBy",
+        "evidencia": "Azhdaha"
+      }
+    ]
+  },
+  {
+    "id": 113025,
+    "nome": "Molten Moment",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113025",
+    "drops": [
+      {
+        "chefeId": 29050101,
+        "origem": "droppedBy",
+        "evidencia": "La Signora"
+      }
+    ]
+  },
+  {
+    "id": 113026,
+    "nome": "Hellfire Butterfly",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113026",
+    "drops": [
+      {
+        "chefeId": 29050101,
+        "origem": "droppedBy",
+        "evidencia": "La Signora"
+      }
+    ]
+  },
+  {
+    "id": 113027,
+    "nome": "Ashen Heart",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113027",
+    "drops": [
+      {
+        "chefeId": 29050101,
+        "origem": "droppedBy",
+        "evidencia": "La Signora"
+      }
+    ]
+  },
+  {
+    "id": 113032,
+    "nome": "Mudra of the Malefic General",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113032",
+    "drops": [
+      {
+        "chefeId": 29060201,
+        "origem": "droppedBy",
+        "evidencia": "Magatsu Mitake Narukami no Mikoto"
+      }
+    ]
+  },
+  {
+    "id": 113033,
+    "nome": "Tears of the Calamitous God",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113033",
+    "drops": [
+      {
+        "chefeId": 29060201,
+        "origem": "droppedBy",
+        "evidencia": "Magatsu Mitake Narukami no Mikoto"
+      }
+    ]
+  },
+  {
+    "id": 113034,
+    "nome": "The Meaning of Aeons",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113034",
+    "drops": [
+      {
+        "chefeId": 29060201,
+        "origem": "droppedBy",
+        "evidencia": "Magatsu Mitake Narukami no Mikoto"
+      }
+    ]
+  },
+  {
+    "id": 113041,
+    "nome": "Puppet Strings",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113041",
+    "drops": [
+      {
+        "chefeId": 29070101,
+        "origem": "droppedBy",
+        "evidencia": "Shouki no Kami, the Prodigal"
+      }
+    ]
+  },
+  {
+    "id": 113042,
+    "nome": "Mirror of Mushin",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113042",
+    "drops": [
+      {
+        "chefeId": 29070101,
+        "origem": "droppedBy",
+        "evidencia": "Shouki no Kami, the Prodigal"
+      }
+    ]
+  },
+  {
+    "id": 113043,
+    "nome": "Daka's Bell",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113043",
+    "drops": [
+      {
+        "chefeId": 29070101,
+        "origem": "droppedBy",
+        "evidencia": "Shouki no Kami, the Prodigal"
+      }
+    ]
+  },
+  {
+    "id": 113046,
+    "nome": "Worldspan Fern",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113046",
+    "drops": [
+      {
+        "chefeId": 29080101,
+        "origem": "droppedBy",
+        "evidencia": "Guardian of Apep's Oasis"
+      }
+    ]
+  },
+  {
+    "id": 113047,
+    "nome": "Primordial Greenbloom",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113047",
+    "drops": [
+      {
+        "chefeId": 29080101,
+        "origem": "droppedBy",
+        "evidencia": "Guardian of Apep's Oasis"
+      }
+    ]
+  },
+  {
+    "id": 113048,
+    "nome": "Everamber",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113048",
+    "drops": [
+      {
+        "chefeId": 29080101,
+        "origem": "droppedBy",
+        "evidencia": "Guardian of Apep's Oasis"
+      }
+    ]
+  },
+  {
+    "id": 113054,
+    "nome": "Lightless Silk String",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113054",
+    "drops": [
+      {
+        "chefeId": 29090101,
+        "origem": "droppedBy",
+        "evidencia": "All-Devouring Narwhal"
+      }
+    ]
+  },
+  {
+    "id": 113055,
+    "nome": "Lightless Eye of the Maelstrom",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113055",
+    "drops": [
+      {
+        "chefeId": 29090101,
+        "origem": "droppedBy",
+        "evidencia": "All-Devouring Narwhal"
+      }
+    ]
+  },
+  {
+    "id": 113056,
+    "nome": "Lightless Mass",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113056",
+    "drops": [
+      {
+        "chefeId": 29090101,
+        "origem": "droppedBy",
+        "evidencia": "All-Devouring Narwhal"
+      }
+    ]
+  },
+  {
+    "id": 113060,
+    "nome": "Fading Candle",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113060",
+    "drops": [
+      {
+        "chefeId": 29091001,
+        "origem": "droppedBy",
+        "evidencia": "The Knave"
+      }
+    ]
+  },
+  {
+    "id": 113061,
+    "nome": "Silken Feather",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113061",
+    "drops": [
+      {
+        "chefeId": 29091001,
+        "origem": "droppedBy",
+        "evidencia": "The Knave"
+      }
+    ]
+  },
+  {
+    "id": 113062,
+    "nome": "Denial and Judgment",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113062",
+    "drops": [
+      {
+        "chefeId": 29091001,
+        "origem": "droppedBy",
+        "evidencia": "The Knave"
+      }
+    ]
+  },
+  {
+    "id": 113068,
+    "nome": "Eroded Horn",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113068",
+    "drops": [
+      {
+        "chefeId": 29091101,
+        "origem": "droppedBy",
+        "evidencia": "Lord of Eroded Primal Fire"
+      }
+    ]
+  },
+  {
+    "id": 113069,
+    "nome": "Eroded Sunfire",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113069",
+    "drops": [
+      {
+        "chefeId": 29091101,
+        "origem": "droppedBy",
+        "evidencia": "Lord of Eroded Primal Fire"
+      }
+    ]
+  },
+  {
+    "id": 113070,
+    "nome": "Eroded Scale-Feather",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113070",
+    "drops": [
+      {
+        "chefeId": 29091101,
+        "origem": "droppedBy",
+        "evidencia": "Lord of Eroded Primal Fire"
+      }
+    ]
+  },
+  {
+    "id": 113073,
+    "nome": "Ascended Sample: Knight",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113073",
+    "drops": [
+      {
+        "chefeId": 29122000,
+        "origem": "source",
+        "evidencia": "Lv. 70+ The Game Before the Gate Challenge Reward"
+      }
+    ]
+  },
+  {
+    "id": 113074,
+    "nome": "Ascended Sample: Rook",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113074",
+    "drops": [
+      {
+        "chefeId": 29122000,
+        "origem": "source",
+        "evidencia": "Lv. 70+ The Game Before the Gate Challenge Reward"
+      }
+    ]
+  },
+  {
+    "id": 113075,
+    "nome": "Ascended Sample: Queen",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113075",
+    "drops": [
+      {
+        "chefeId": 29122000,
+        "origem": "source",
+        "evidencia": "Lv. 70+ The Game Before the Gate Challenge Reward"
+      }
+    ]
+  },
+  {
+    "id": 113081,
+    "nome": "Mask of the Virtuous Doctor",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113081",
+    "drops": [
+      {
+        "chefeId": 29130201,
+        "origem": "droppedBy",
+        "evidencia": "The Doctor"
+      }
+    ]
+  },
+  {
+    "id": 113082,
+    "nome": "Madman's Restraint",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113082",
+    "drops": [
+      {
+        "chefeId": 29130201,
+        "origem": "droppedBy",
+        "evidencia": "The Doctor"
+      }
+    ]
+  },
+  {
+    "id": 113083,
+    "nome": "Elixir of the Heretic",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113083",
+    "drops": [
+      {
+        "chefeId": 29130201,
+        "origem": "droppedBy",
+        "evidencia": "The Doctor"
+      }
+    ]
+  },
+  {
+    "id": 113087,
+    "nome": "Counterfeit Resin",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113087",
+    "drops": [
+      {
+        "chefeId": 29150101,
+        "origem": "droppedBy",
+        "evidencia": "Il Dottore"
+      }
+    ]
+  },
+  {
+    "id": 113088,
+    "nome": "Twisted Withered Branch",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113088",
+    "drops": [
+      {
+        "chefeId": 29150101,
+        "origem": "droppedBy",
+        "evidencia": "Il Dottore"
+      }
+    ]
+  },
+  {
+    "id": 113089,
+    "nome": "Profaned Sprout",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113089",
+    "drops": [
+      {
+        "chefeId": 29150101,
+        "origem": "droppedBy",
+        "evidencia": "Il Dottore"
+      }
+    ]
+  }
+]

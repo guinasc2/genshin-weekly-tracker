@@ -1,0 +1,72 @@
+[
+  {
+    "id": 29010101,
+    "nome": "Stormterror",
+    "icone": "UI_MonsterIcon_Dvalin"
+  },
+  {
+    "id": 29020101,
+    "nome": "Lupus Boreas, Dominator of Wolves",
+    "icone": "UI_MonsterIcon_LupiBoreas"
+  },
+  {
+    "id": 29030101,
+    "nome": "Childe",
+    "icone": "UI_MonsterIcon_Tartaglia"
+  },
+  {
+    "id": 29040101,
+    "nome": "Azhdaha",
+    "icone": "UI_MonsterIcon_Dahaka"
+  },
+  {
+    "id": 29050101,
+    "nome": "La Signora",
+    "icone": "UI_MonsterIcon_LaSignora"
+  },
+  {
+    "id": 29060201,
+    "nome": "Magatsu Mitake Narukami no Mikoto",
+    "icone": "UI_MonsterIcon_Shougun_Mitakenarukami"
+  },
+  {
+    "id": 29070101,
+    "nome": "Shouki no Kami, the Prodigal",
+    "icone": "UI_MonsterIcon_Nada"
+  },
+  {
+    "id": 29080101,
+    "nome": "Guardian of Apep's Oasis",
+    "icone": "UI_MonsterIcon_Apep"
+  },
+  {
+    "id": 29090101,
+    "nome": "All-Devouring Narwhal",
+    "icone": "UI_MonsterIcon_Ptahur_Devourer"
+  },
+  {
+    "id": 29091001,
+    "nome": "The Knave",
+    "icone": "UI_MonsterIcon_Nihil"
+  },
+  {
+    "id": 29091101,
+    "nome": "Lord of Eroded Primal Fire",
+    "icone": "UI_MonsterIcon_TheAbyssXiuhcoatl"
+  },
+  {
+    "id": 29122000,
+    "nome": "The Game Before the Gate",
+    "icone": "UI_MonsterIcon_GiantChess"
+  },
+  {
+    "id": 29130201,
+    "nome": "The Doctor",
+    "icone": "UI_MonsterIcon_Dotorre_Moon"
+  },
+  {
+    "id": 29150101,
+    "nome": "Il Dottore",
+    "icone": "UI_MonsterIcon_DrData"
+  }
+]

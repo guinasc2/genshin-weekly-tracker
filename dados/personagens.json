@@ -1,0 +1,2180 @@
+[
+  {
+    "id": 10000002,
+    "nome": "Kamisato Ayaka",
+    "icone": "UI_AvatarIcon_Ayaka",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113018
+    ],
+    "talentosGood": {
+      "auto": "Kamisato Art: Kabuki",
+      "skill": "Kamisato Art: Hyouka",
+      "burst": "Kamisato Art: Soumetsu"
+    }
+  },
+  {
+    "id": 10000003,
+    "nome": "Jean",
+    "icone": "UI_AvatarIcon_Qin",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113003
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework",
+      "skill": "Gale Blade",
+      "burst": "Dandelion Breeze"
+    }
+  },
+  {
+    "id": "10000005-anemo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113005
+    ],
+    "talentosGood": {
+      "auto": "Foreign Ironwind",
+      "skill": "Palm Vortex",
+      "burst": "Gust Surge"
+    }
+  },
+  {
+    "id": "10000005-cryo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113075
+    ],
+    "talentosGood": {
+      "auto": "Foreign Frostglint",
+      "skill": "Ice Fog Piercer",
+      "burst": "Frostbound Javelin"
+    }
+  },
+  {
+    "id": "10000005-dendro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Grass",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113032
+    ],
+    "talentosGood": {
+      "auto": "Foreign Fieldcleaver",
+      "skill": "Razorgrass Blade",
+      "burst": "Surgent Manifestation"
+    }
+  },
+  {
+    "id": "10000005-electro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113017
+    ],
+    "talentosGood": {
+      "auto": "Foreign Thundershock",
+      "skill": "Lightning Blade",
+      "burst": "Bellowing Thunder"
+    }
+  },
+  {
+    "id": "10000005-geo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113005,
+      113006
+    ],
+    "talentosGood": {
+      "auto": "Foreign Rockblade",
+      "skill": "Starfell Sword",
+      "burst": "Wake of Earth"
+    }
+  },
+  {
+    "id": "10000005-hydro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerBoy",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113046
+    ],
+    "talentosGood": {
+      "auto": "Foreign Stream",
+      "skill": "Aquacrest Saber",
+      "burst": "Rising Waters"
+    }
+  },
+  {
+    "id": 10000006,
+    "nome": "Lisa",
+    "icone": "UI_AvatarIcon_Lisa",
+    "elemento": "Electric",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113004
+    ],
+    "talentosGood": {
+      "auto": "Lightning Touch",
+      "skill": "Violet Arc",
+      "burst": "Lightning Rose"
+    }
+  },
+  {
+    "id": "10000007-anemo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113005
+    ],
+    "talentosGood": {
+      "auto": "Foreign Ironwind",
+      "skill": "Palm Vortex",
+      "burst": "Gust Surge"
+    }
+  },
+  {
+    "id": "10000007-cryo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113075
+    ],
+    "talentosGood": {
+      "auto": "Foreign Frostglint",
+      "skill": "Ice Fog Piercer",
+      "burst": "Frostbound Javelin"
+    }
+  },
+  {
+    "id": "10000007-dendro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Grass",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113032
+    ],
+    "talentosGood": {
+      "auto": "Foreign Fieldcleaver",
+      "skill": "Razorgrass Blade",
+      "burst": "Surgent Manifestation"
+    }
+  },
+  {
+    "id": "10000007-electro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113017
+    ],
+    "talentosGood": {
+      "auto": "Foreign Thundershock",
+      "skill": "Lightning Blade",
+      "burst": "Bellowing Thunder"
+    }
+  },
+  {
+    "id": "10000007-geo",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113005,
+      113006
+    ],
+    "talentosGood": {
+      "auto": "Foreign Rockblade",
+      "skill": "Starfell Sword",
+      "burst": "Wake of Earth"
+    }
+  },
+  {
+    "id": "10000007-hydro",
+    "nome": "Traveler",
+    "icone": "UI_AvatarIcon_PlayerGirl",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113046
+    ],
+    "talentosGood": {
+      "auto": "Foreign Stream",
+      "skill": "Aquacrest Saber",
+      "burst": "Rising Waters"
+    }
+  },
+  {
+    "id": 10000014,
+    "nome": "Barbara",
+    "icone": "UI_AvatarIcon_Barbara",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113007
+    ],
+    "talentosGood": {
+      "auto": "Whisper of Water",
+      "skill": "Let the Show Begin♪",
+      "burst": "Shining Miracle♪"
+    }
+  },
+  {
+    "id": 10000015,
+    "nome": "Kaeya",
+    "icone": "UI_AvatarIcon_Kaeya",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113008
+    ],
+    "talentosGood": {
+      "auto": "Ceremonial Bladework",
+      "skill": "Frostgnaw",
+      "burst": "Glacial Waltz"
+    }
+  },
+  {
+    "id": 10000016,
+    "nome": "Diluc",
+    "icone": "UI_AvatarIcon_Diluc",
+    "elemento": "Fire",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113003
+    ],
+    "talentosGood": {
+      "auto": "Tempered Sword",
+      "skill": "Searing Onslaught",
+      "burst": "Dawn"
+    }
+  },
+  {
+    "id": 10000020,
+    "nome": "Razor",
+    "icone": "UI_AvatarIcon_Razor",
+    "elemento": "Electric",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113004
+    ],
+    "talentosGood": {
+      "auto": "Steel Fang",
+      "skill": "Claw and Thunder",
+      "burst": "Lightning Fang"
+    }
+  },
+  {
+    "id": 10000021,
+    "nome": "Amber",
+    "icone": "UI_AvatarIcon_Ambor",
+    "elemento": "Fire",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113005
+    ],
+    "talentosGood": {
+      "auto": "Sharpshooter",
+      "skill": "Explosive Puppet",
+      "burst": "Fiery Rain"
+    }
+  },
+  {
+    "id": 10000022,
+    "nome": "Venti",
+    "icone": "UI_AvatarIcon_Venti",
+    "elemento": "Wind",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113006
+    ],
+    "talentosGood": {
+      "auto": "Divine Marksmanship",
+      "skill": "Skyward Sonnet",
+      "burst": "Wind's Grand Ode"
+    }
+  },
+  {
+    "id": 10000023,
+    "nome": "Xiangling",
+    "icone": "UI_AvatarIcon_Xiangling",
+    "elemento": "Fire",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113004
+    ],
+    "talentosGood": {
+      "auto": "Dough-Fu",
+      "skill": "Guoba Attack",
+      "burst": "Pyronado"
+    }
+  },
+  {
+    "id": 10000024,
+    "nome": "Beidou",
+    "icone": "UI_AvatarIcon_Beidou",
+    "elemento": "Electric",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113005
+    ],
+    "talentosGood": {
+      "auto": "Oceanborne",
+      "skill": "Tidecaller",
+      "burst": "Stormbreaker"
+    }
+  },
+  {
+    "id": 10000025,
+    "nome": "Xingqiu",
+    "icone": "UI_AvatarIcon_Xingqiu",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113006
+    ],
+    "talentosGood": {
+      "auto": "Guhua Style",
+      "skill": "Guhua Sword: Fatal Rainscreen",
+      "burst": "Guhua Sword: Raincutter"
+    }
+  },
+  {
+    "id": 10000026,
+    "nome": "Xiao",
+    "icone": "UI_AvatarIcon_Xiao",
+    "elemento": "Wind",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113015
+    ],
+    "talentosGood": {
+      "auto": "Whirlwind Thrust",
+      "skill": "Lemniscatic Wind Cycling",
+      "burst": "Bane of All Evil"
+    }
+  },
+  {
+    "id": 10000027,
+    "nome": "Ningguang",
+    "icone": "UI_AvatarIcon_Ningguang",
+    "elemento": "Rock",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113008
+    ],
+    "talentosGood": {
+      "auto": "Sparkling Scatter",
+      "skill": "Jade Screen",
+      "burst": "Starshatter"
+    }
+  },
+  {
+    "id": 10000029,
+    "nome": "Klee",
+    "icone": "UI_AvatarIcon_Klee",
+    "elemento": "Fire",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113007
+    ],
+    "talentosGood": {
+      "auto": "Kaboom!",
+      "skill": "Jumpy Dumpty",
+      "burst": "Sparks 'n' Splash"
+    }
+  },
+  {
+    "id": 10000030,
+    "nome": "Zhongli",
+    "icone": "UI_AvatarIcon_Zhongli",
+    "elemento": "Rock",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113013
+    ],
+    "talentosGood": {
+      "auto": "Rain of Stone",
+      "skill": "Dominus Lapidis",
+      "burst": "Planet Befall"
+    }
+  },
+  {
+    "id": 10000031,
+    "nome": "Fischl",
+    "icone": "UI_AvatarIcon_Fischl",
+    "elemento": "Electric",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113008
+    ],
+    "talentosGood": {
+      "auto": "Bolts of Downfall",
+      "skill": "Nightrider",
+      "burst": "Midnight Phantasmagoria"
+    }
+  },
+  {
+    "id": 10000032,
+    "nome": "Bennett",
+    "icone": "UI_AvatarIcon_Bennett",
+    "elemento": "Fire",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113003
+    ],
+    "talentosGood": {
+      "auto": "Strike of Fortune",
+      "skill": "Passion Overload",
+      "burst": "Fantastic Voyage"
+    }
+  },
+  {
+    "id": 10000033,
+    "nome": "Tartaglia",
+    "icone": "UI_AvatarIcon_Tartaglia",
+    "elemento": "Water",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113014
+    ],
+    "talentosGood": {
+      "auto": "Cutting Torrent",
+      "skill": "Foul Legacy: Raging Tide",
+      "burst": "Havoc: Obliteration"
+    }
+  },
+  {
+    "id": 10000034,
+    "nome": "Noelle",
+    "icone": "UI_AvatarIcon_Noel",
+    "elemento": "Rock",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113004
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework - Maid",
+      "skill": "Breastplate",
+      "burst": "Sweeping Time"
+    }
+  },
+  {
+    "id": 10000035,
+    "nome": "Qiqi",
+    "icone": "UI_AvatarIcon_Qiqi",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113006
+    ],
+    "talentosGood": {
+      "auto": "Ancient Sword Art",
+      "skill": "Adeptus Art: Herald of Frost",
+      "burst": "Adeptus Art: Preserver of Fortune"
+    }
+  },
+  {
+    "id": 10000036,
+    "nome": "Chongyun",
+    "icone": "UI_AvatarIcon_Chongyun",
+    "elemento": "Ice",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113005
+    ],
+    "talentosGood": {
+      "auto": "Demonbane",
+      "skill": "Spirit Blade: Chonghua's Layered Frost",
+      "burst": "Spirit Blade: Cloud-Parting Star"
+    }
+  },
+  {
+    "id": 10000037,
+    "nome": "Ganyu",
+    "icone": "UI_AvatarIcon_Ganyu",
+    "elemento": "Ice",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113015
+    ],
+    "talentosGood": {
+      "auto": "Liutian Archery",
+      "skill": "Trail of the Qilin",
+      "burst": "Celestial Shower"
+    }
+  },
+  {
+    "id": 10000038,
+    "nome": "Albedo",
+    "icone": "UI_AvatarIcon_Albedo",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113013
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework - Weiss",
+      "skill": "Abiogenesis: Solar Isotoma",
+      "burst": "Rite of Progeniture: Tectonic Tide"
+    }
+  },
+  {
+    "id": 10000039,
+    "nome": "Diona",
+    "icone": "UI_AvatarIcon_Diona",
+    "elemento": "Ice",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113014
+    ],
+    "talentosGood": {
+      "auto": "Kätzlein Style",
+      "skill": "Icy Paws",
+      "burst": "Signature Mix"
+    }
+  },
+  {
+    "id": 10000041,
+    "nome": "Mona",
+    "icone": "UI_AvatarIcon_Mona",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113007
+    ],
+    "talentosGood": {
+      "auto": "Ripple of Fate",
+      "skill": "Mirror Reflection of Doom",
+      "burst": "Stellaris Phantasm"
+    }
+  },
+  {
+    "id": 10000042,
+    "nome": "Keqing",
+    "icone": "UI_AvatarIcon_Keqing",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113007
+    ],
+    "talentosGood": {
+      "auto": "Yunlai Swordsmanship",
+      "skill": "Stellar Restoration",
+      "burst": "Starward Sword"
+    }
+  },
+  {
+    "id": 10000043,
+    "nome": "Sucrose",
+    "icone": "UI_AvatarIcon_Sucrose",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113008
+    ],
+    "talentosGood": {
+      "auto": "Wind Spirit Creation",
+      "skill": "Astable Anemohypostasis Creation - 6308",
+      "burst": "Forbidden Creation - Isomer 75 / Type II"
+    }
+  },
+  {
+    "id": 10000044,
+    "nome": "Xinyan",
+    "icone": "UI_AvatarIcon_Xinyan",
+    "elemento": "Fire",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113013
+    ],
+    "talentosGood": {
+      "auto": "Dance on Fire",
+      "skill": "Sweeping Fervor",
+      "burst": "Riff Revolution"
+    }
+  },
+  {
+    "id": 10000045,
+    "nome": "Rosaria",
+    "icone": "UI_AvatarIcon_Rosaria",
+    "elemento": "Ice",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113015
+    ],
+    "talentosGood": {
+      "auto": "Spear of the Church",
+      "skill": "Ravaging Confession",
+      "burst": "Rites of Termination"
+    }
+  },
+  {
+    "id": 10000046,
+    "nome": "Hu Tao",
+    "icone": "UI_AvatarIcon_Hutao",
+    "elemento": "Fire",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113014
+    ],
+    "talentosGood": {
+      "auto": "Secret Spear of Wangsheng",
+      "skill": "Guide to Afterlife",
+      "burst": "Spirit Soother"
+    }
+  },
+  {
+    "id": 10000047,
+    "nome": "Kaedehara Kazuha",
+    "icone": "UI_AvatarIcon_Kazuha",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113019
+    ],
+    "talentosGood": {
+      "auto": "Garyuu Bladework",
+      "skill": "Chihayaburu",
+      "burst": "Kazuha Slash"
+    }
+  },
+  {
+    "id": 10000048,
+    "nome": "Yanfei",
+    "icone": "UI_AvatarIcon_Feiyan",
+    "elemento": "Fire",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113018
+    ],
+    "talentosGood": {
+      "auto": "Seal of Approval",
+      "skill": "Signed Edict",
+      "burst": "Done Deal"
+    }
+  },
+  {
+    "id": 10000049,
+    "nome": "Yoimiya",
+    "icone": "UI_AvatarIcon_Yoimiya",
+    "elemento": "Fire",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113017
+    ],
+    "talentosGood": {
+      "auto": "Firework Flare-Up",
+      "skill": "Niwabi Fire-Dance",
+      "burst": "Ryuukin Saxifrage"
+    }
+  },
+  {
+    "id": 10000050,
+    "nome": "Thoma",
+    "icone": "UI_AvatarIcon_Tohma",
+    "elemento": "Fire",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113026
+    ],
+    "talentosGood": {
+      "auto": "Swiftshatter Spear",
+      "skill": "Blazing Blessing",
+      "burst": "Crimson Ooyoroi"
+    }
+  },
+  {
+    "id": 10000051,
+    "nome": "Eula",
+    "icone": "UI_AvatarIcon_Eula",
+    "elemento": "Ice",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113017
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework - Edel",
+      "skill": "Icetide Vortex",
+      "burst": "Glacial Illumination"
+    }
+  },
+  {
+    "id": 10000052,
+    "nome": "Raiden Shogun",
+    "icone": "UI_AvatarIcon_Shougun",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113025
+    ],
+    "talentosGood": {
+      "auto": "Origin",
+      "skill": "Transcendence: Baleful Omen",
+      "burst": "Secret Art: Musou Shinsetsu"
+    }
+  },
+  {
+    "id": 10000053,
+    "nome": "Sayu",
+    "icone": "UI_AvatarIcon_Sayu",
+    "elemento": "Wind",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113019
+    ],
+    "talentosGood": {
+      "auto": "Shuumatsuban Ninja Blade",
+      "skill": "Yoohoo Art: Fuuin Dash",
+      "burst": "Yoohoo Art: Mujina Flurry"
+    }
+  },
+  {
+    "id": 10000054,
+    "nome": "Sangonomiya Kokomi",
+    "icone": "UI_AvatarIcon_Kokomi",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113026
+    ],
+    "talentosGood": {
+      "auto": "The Shape of Water",
+      "skill": "Kurage's Oath",
+      "burst": "Nereid's Ascension"
+    }
+  },
+  {
+    "id": 10000055,
+    "nome": "Gorou",
+    "icone": "UI_AvatarIcon_Gorou",
+    "elemento": "Rock",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113025
+    ],
+    "talentosGood": {
+      "auto": "Ripping Fang Fletching",
+      "skill": "Inuzaka All-Round Defense",
+      "burst": "Juuga: Forward Unto Victory"
+    }
+  },
+  {
+    "id": 10000056,
+    "nome": "Kujou Sara",
+    "icone": "UI_AvatarIcon_Sara",
+    "elemento": "Electric",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113027
+    ],
+    "talentosGood": {
+      "auto": "Tengu Bowmanship",
+      "skill": "Tengu Stormcall",
+      "burst": "Subjugation: Koukou Sendou"
+    }
+  },
+  {
+    "id": 10000057,
+    "nome": "Arataki Itto",
+    "icone": "UI_AvatarIcon_Itto",
+    "elemento": "Rock",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113027
+    ],
+    "talentosGood": {
+      "auto": "Fight Club Legend",
+      "skill": "Masatsu Zetsugi: Akaushi Burst!",
+      "burst": "Royal Descent: Behold, Itto the Evil!"
+    }
+  },
+  {
+    "id": 10000058,
+    "nome": "Yae Miko",
+    "icone": "UI_AvatarIcon_Yae",
+    "elemento": "Electric",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113034
+    ],
+    "talentosGood": {
+      "auto": "Spiritfox Sin-Eater",
+      "skill": "Yakan Evocation: Sesshou Sakura",
+      "burst": "Great Secret Art: Tenko Kenshin"
+    }
+  },
+  {
+    "id": 10000059,
+    "nome": "Shikanoin Heizou",
+    "icone": "UI_AvatarIcon_Heizo",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113034
+    ],
+    "talentosGood": {
+      "auto": "Fudou Style Martial Arts",
+      "skill": "Heartstopper Strike",
+      "burst": "Windmuster Kick"
+    }
+  },
+  {
+    "id": 10000060,
+    "nome": "Yelan",
+    "icone": "UI_AvatarIcon_Yelan",
+    "elemento": "Water",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113019
+    ],
+    "talentosGood": {
+      "auto": "Stealthy Bowshot",
+      "skill": "Lingering Lifeline",
+      "burst": "Depth-Clarion Dice"
+    }
+  },
+  {
+    "id": 10000061,
+    "nome": "Kirara",
+    "icone": "UI_AvatarIcon_Momoka",
+    "elemento": "Grass",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113048
+    ],
+    "talentosGood": {
+      "auto": "Boxcutter",
+      "skill": "Meow-teor Kick",
+      "burst": "Secret Art: Surprise Dispatch"
+    }
+  },
+  {
+    "id": 10000062,
+    "nome": "Aloy",
+    "icone": "UI_AvatarIcon_Aloy",
+    "elemento": "Ice",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113025
+    ],
+    "talentosGood": {
+      "auto": "Rapid Fire",
+      "skill": "Frozen Wilds",
+      "burst": "Prophecies of Dawn"
+    }
+  },
+  {
+    "id": 10000063,
+    "nome": "Shenhe",
+    "icone": "UI_AvatarIcon_Shenhe",
+    "elemento": "Ice",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113026
+    ],
+    "talentosGood": {
+      "auto": "Dawnstar Piercer",
+      "skill": "Spring Spirit Summoning",
+      "burst": "Divine Maiden's Deliverance"
+    }
+  },
+  {
+    "id": 10000064,
+    "nome": "Yun Jin",
+    "icone": "UI_AvatarIcon_Yunjin",
+    "elemento": "Rock",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113027
+    ],
+    "talentosGood": {
+      "auto": "Cloud-Grazing Strike",
+      "skill": "Opening Flourish",
+      "burst": "Cliffbreaker's Banner"
+    }
+  },
+  {
+    "id": 10000065,
+    "nome": "Kuki Shinobu",
+    "icone": "UI_AvatarIcon_Shinobu",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113033
+    ],
+    "talentosGood": {
+      "auto": "Shinobu's Shadowsword",
+      "skill": "Sanctifying Ring",
+      "burst": "Gyoei Narukami Kariyama Rite"
+    }
+  },
+  {
+    "id": 10000066,
+    "nome": "Kamisato Ayato",
+    "icone": "UI_AvatarIcon_Ayato",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113032
+    ],
+    "talentosGood": {
+      "auto": "Kamisato Art: Marobashi",
+      "skill": "Kamisato Art: Kyouka",
+      "burst": "Kamisato Art: Suiyuu"
+    }
+  },
+  {
+    "id": 10000067,
+    "nome": "Collei",
+    "icone": "UI_AvatarIcon_Collei",
+    "elemento": "Grass",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113033
+    ],
+    "talentosGood": {
+      "auto": "Supplicant's Bowmanship",
+      "skill": "Floral Brush",
+      "burst": "Trump-Card Kitty"
+    }
+  },
+  {
+    "id": 10000068,
+    "nome": "Dori",
+    "icone": "UI_AvatarIcon_Dori",
+    "elemento": "Electric",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113018
+    ],
+    "talentosGood": {
+      "auto": "Marvelous Sword-Dance (Modified)",
+      "skill": "Spirit-Warding Lamp: Troubleshooter Cannon",
+      "burst": "Alcazarzaray's Exactitude"
+    }
+  },
+  {
+    "id": 10000069,
+    "nome": "Tighnari",
+    "icone": "UI_AvatarIcon_Tighnari",
+    "elemento": "Grass",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113034
+    ],
+    "talentosGood": {
+      "auto": "Khanda Barrier-Buster",
+      "skill": "Vijnana-Phala Mine",
+      "burst": "Fashioner's Tanglevine Shaft"
+    }
+  },
+  {
+    "id": 10000070,
+    "nome": "Nilou",
+    "icone": "UI_AvatarIcon_Nilou",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113033
+    ],
+    "talentosGood": {
+      "auto": "Dance of Samser",
+      "skill": "Dance of Haftkarsvar",
+      "burst": "Dance of Abzendegi: Distant Dreams, Listening Spring"
+    }
+  },
+  {
+    "id": 10000071,
+    "nome": "Cyno",
+    "icone": "UI_AvatarIcon_Cyno",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113032
+    ],
+    "talentosGood": {
+      "auto": "Invoker's Spear",
+      "skill": "Secret Rite: Chasmic Soulfarer",
+      "burst": "Sacred Rite: Wolf's Swiftness"
+    }
+  },
+  {
+    "id": 10000072,
+    "nome": "Candace",
+    "icone": "UI_AvatarIcon_Candace",
+    "elemento": "Water",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113033
+    ],
+    "talentosGood": {
+      "auto": "Gleaming Spear - Guardian Stance",
+      "skill": "Sacred Rite: Heron's Sanctum",
+      "burst": "Sacred Rite: Wagtail's Tide"
+    }
+  },
+  {
+    "id": 10000073,
+    "nome": "Nahida",
+    "icone": "UI_AvatarIcon_Nahida",
+    "elemento": "Grass",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113041
+    ],
+    "talentosGood": {
+      "auto": "Akara",
+      "skill": "All Schemes to Know",
+      "burst": "Illusory Heart"
+    }
+  },
+  {
+    "id": 10000074,
+    "nome": "Layla",
+    "icone": "UI_AvatarIcon_Layla",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113042
+    ],
+    "talentosGood": {
+      "auto": "Sword of the Radiant Path",
+      "skill": "Nights of Formal Focus",
+      "burst": "Dream of the Star-Stream Shaker"
+    }
+  },
+  {
+    "id": 10000075,
+    "nome": "Wanderer",
+    "icone": "UI_AvatarIcon_Wanderer",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113043
+    ],
+    "talentosGood": {
+      "auto": "Yuuban Meigen",
+      "skill": "Hanega: Song of the Wind",
+      "burst": "Kyougen: Five Ceremonial Plays"
+    }
+  },
+  {
+    "id": 10000076,
+    "nome": "Faruzan",
+    "icone": "UI_AvatarIcon_Faruzan",
+    "elemento": "Wind",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113041
+    ],
+    "talentosGood": {
+      "auto": "Parthian Shot",
+      "skill": "Wind Realm of Nasamjnin",
+      "burst": "The Wind's Secret Ways"
+    }
+  },
+  {
+    "id": 10000077,
+    "nome": "Yaoyao",
+    "icone": "UI_AvatarIcon_Yaoyao",
+    "elemento": "Grass",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113043
+    ],
+    "talentosGood": {
+      "auto": "Toss 'N' Turn Spear",
+      "skill": "Raphanus Sky Cluster",
+      "burst": "Moonjade Descent"
+    }
+  },
+  {
+    "id": 10000078,
+    "nome": "Alhaitham",
+    "icone": "UI_AvatarIcon_Alhatham",
+    "elemento": "Grass",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113042
+    ],
+    "talentosGood": {
+      "auto": "Abductive Reasoning",
+      "skill": "Universality: An Elaboration on Form",
+      "burst": "Particular Field: Fetters of Phenomena"
+    }
+  },
+  {
+    "id": 10000079,
+    "nome": "Dehya",
+    "icone": "UI_AvatarIcon_Dehya",
+    "elemento": "Fire",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113041
+    ],
+    "talentosGood": {
+      "auto": "Sandstorm Assault",
+      "skill": "Molten Inferno",
+      "burst": "Leonine Bite"
+    }
+  },
+  {
+    "id": 10000080,
+    "nome": "Mika",
+    "icone": "UI_AvatarIcon_Mika",
+    "elemento": "Ice",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113042
+    ],
+    "talentosGood": {
+      "auto": "Spear of Favonius - Arrow's Passage",
+      "skill": "Starfrost Swirl",
+      "burst": "Skyfeather Song"
+    }
+  },
+  {
+    "id": 10000081,
+    "nome": "Kaveh",
+    "icone": "UI_AvatarIcon_Kaveh",
+    "elemento": "Grass",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113047
+    ],
+    "talentosGood": {
+      "auto": "Schematic Setup",
+      "skill": "Artistic Ingenuity",
+      "burst": "Painted Dome"
+    }
+  },
+  {
+    "id": 10000082,
+    "nome": "Baizhu",
+    "icone": "UI_AvatarIcon_Baizhuer",
+    "elemento": "Grass",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113046
+    ],
+    "talentosGood": {
+      "auto": "The Classics of Acupuncture",
+      "skill": "Universal Diagnosis",
+      "burst": "Holistic Revivification"
+    }
+  },
+  {
+    "id": 10000083,
+    "nome": "Lynette",
+    "icone": "UI_AvatarIcon_Linette",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113048
+    ],
+    "talentosGood": {
+      "auto": "Rapid Ritesword",
+      "skill": "Enigmatic Feint",
+      "burst": "Magic Trick: Astonishing Shift"
+    }
+  },
+  {
+    "id": 10000084,
+    "nome": "Lyney",
+    "icone": "UI_AvatarIcon_Liney",
+    "elemento": "Fire",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113047
+    ],
+    "talentosGood": {
+      "auto": "Card Force Translocation",
+      "skill": "Bewildering Lights",
+      "burst": "Wondrous Trick: Miracle Parade"
+    }
+  },
+  {
+    "id": 10000085,
+    "nome": "Freminet",
+    "icone": "UI_AvatarIcon_Freminet",
+    "elemento": "Ice",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113046
+    ],
+    "talentosGood": {
+      "auto": "Flowing Eddies",
+      "skill": "Pressurized Floe",
+      "burst": "Shadowhunter's Ambush"
+    }
+  },
+  {
+    "id": 10000086,
+    "nome": "Wriothesley",
+    "icone": "UI_AvatarIcon_Wriothesley",
+    "elemento": "Ice",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113047
+    ],
+    "talentosGood": {
+      "auto": "Forceful Fists of Frost",
+      "skill": "Icefang Rush",
+      "burst": "Darkgold Wolfbite"
+    }
+  },
+  {
+    "id": 10000087,
+    "nome": "Neuvillette",
+    "icone": "UI_AvatarIcon_Neuvillette",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113048
+    ],
+    "talentosGood": {
+      "auto": "As Water Seeks Equilibrium",
+      "skill": "O Tears, I Shall Repay",
+      "burst": "O Tides, I Have Returned"
+    }
+  },
+  {
+    "id": 10000088,
+    "nome": "Charlotte",
+    "icone": "UI_AvatarIcon_Charlotte",
+    "elemento": "Ice",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113054
+    ],
+    "talentosGood": {
+      "auto": "Cool-Color Capture",
+      "skill": "Framing: Freezing Point Composition",
+      "burst": "Still Photo: Comprehensive Confirmation"
+    }
+  },
+  {
+    "id": 10000089,
+    "nome": "Furina",
+    "icone": "UI_AvatarIcon_Furina",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113056
+    ],
+    "talentosGood": {
+      "auto": "Soloist's Solicitation",
+      "skill": "Salon Solitaire",
+      "burst": "Let the People Rejoice"
+    }
+  },
+  {
+    "id": 10000090,
+    "nome": "Chevreuse",
+    "icone": "UI_AvatarIcon_Chevreuse",
+    "elemento": "Fire",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113055
+    ],
+    "talentosGood": {
+      "auto": "Line Bayonet Thrust EX",
+      "skill": "Short-Range Rapid Interdiction Fire",
+      "burst": "Ring of Bursting Grenades"
+    }
+  },
+  {
+    "id": 10000091,
+    "nome": "Navia",
+    "icone": "UI_AvatarIcon_Navia",
+    "elemento": "Rock",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113054
+    ],
+    "talentosGood": {
+      "auto": "Blunt Refusal",
+      "skill": "Ceremonial Crystalshot",
+      "burst": "As the Sunlit Sky's Singing Salute"
+    }
+  },
+  {
+    "id": 10000092,
+    "nome": "Gaming",
+    "icone": "UI_AvatarIcon_Gaming",
+    "elemento": "Fire",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113056
+    ],
+    "talentosGood": {
+      "auto": "Stellar Rend",
+      "skill": "Bestial Ascent",
+      "burst": "Suanni's Gilded Dance"
+    }
+  },
+  {
+    "id": 10000093,
+    "nome": "Xianyun",
+    "icone": "UI_AvatarIcon_Liuyun",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113055
+    ],
+    "talentosGood": {
+      "auto": "Word of Wind and Flower",
+      "skill": "White Clouds at Dawn",
+      "burst": "Stars Gather at Dusk"
+    }
+  },
+  {
+    "id": 10000094,
+    "nome": "Chiori",
+    "icone": "UI_AvatarIcon_Chiori",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113054
+    ],
+    "talentosGood": {
+      "auto": "Weaving Blade",
+      "skill": "Fluttering Hasode",
+      "burst": "Hiyoku: Twin Blades"
+    }
+  },
+  {
+    "id": 10000095,
+    "nome": "Sigewinne",
+    "icone": "UI_AvatarIcon_Sigewinne",
+    "elemento": "Water",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113055
+    ],
+    "talentosGood": {
+      "auto": "Targeted Treatment",
+      "skill": "Rebound Hydrotherapy",
+      "burst": "Super Saturated Syringing"
+    }
+  },
+  {
+    "id": 10000096,
+    "nome": "Arlecchino",
+    "icone": "UI_AvatarIcon_Arlecchino",
+    "elemento": "Fire",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113060
+    ],
+    "talentosGood": {
+      "auto": "Invitation to a Beheading",
+      "skill": "All Is Ash",
+      "burst": "Balemoon Rising"
+    }
+  },
+  {
+    "id": 10000097,
+    "nome": "Sethos",
+    "icone": "UI_AvatarIcon_Sethos",
+    "elemento": "Electric",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113043
+    ],
+    "talentosGood": {
+      "auto": "Royal Reed Archery",
+      "skill": "Ancient Rite: The Thundering Sands",
+      "burst": "Secret Rite: Twilight Shadowpiercer"
+    }
+  },
+  {
+    "id": 10000098,
+    "nome": "Clorinde",
+    "icone": "UI_AvatarIcon_Clorinde",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113048
+    ],
+    "talentosGood": {
+      "auto": "Oath of Hunting Shadows",
+      "skill": "Hunter's Vigil",
+      "burst": "Last Lightfall"
+    }
+  },
+  {
+    "id": 10000099,
+    "nome": "Emilie",
+    "icone": "UI_AvatarIcon_Emilie",
+    "elemento": "Grass",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113061
+    ],
+    "talentosGood": {
+      "auto": "Shadow-Hunting Spear (Custom)",
+      "skill": "Fragrance Extraction",
+      "burst": "Aromatic Explication"
+    }
+  },
+  {
+    "id": 10000100,
+    "nome": "Kachina",
+    "icone": "UI_AvatarIcon_Kachina",
+    "elemento": "Rock",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113060
+    ],
+    "talentosGood": {
+      "auto": "Cragbiter",
+      "skill": "Go, Go Turbo Twirly!",
+      "burst": "Time to Get Serious!"
+    }
+  },
+  {
+    "id": 10000101,
+    "nome": "Kinich",
+    "icone": "UI_AvatarIcon_Kinich",
+    "elemento": "Grass",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113062
+    ],
+    "talentosGood": {
+      "auto": "Nightsun Style",
+      "skill": "Canopy Hunter: Riding High",
+      "burst": "Hail to the Almighty Dragonlord"
+    }
+  },
+  {
+    "id": 10000102,
+    "nome": "Mualani",
+    "icone": "UI_AvatarIcon_Mualani",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113056
+    ],
+    "talentosGood": {
+      "auto": "Cooling Treatment",
+      "skill": "Surfshark Wavebreaker",
+      "burst": "Boomsharka-laka"
+    }
+  },
+  {
+    "id": 10000103,
+    "nome": "Xilonen",
+    "icone": "UI_AvatarIcon_Xilonen",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113042
+    ],
+    "talentosGood": {
+      "auto": "Ehecatl's Roar",
+      "skill": "Yohual's Scratch",
+      "burst": "Ocelotlicue Point!"
+    }
+  },
+  {
+    "id": 10000104,
+    "nome": "Chasca",
+    "icone": "UI_AvatarIcon_Chasca",
+    "elemento": "Wind",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113061
+    ],
+    "talentosGood": {
+      "auto": "Phantom Feather Flurry",
+      "skill": "Spirit Reins, Shadow Hunt",
+      "burst": "Soul Reaper's Fatal Round"
+    }
+  },
+  {
+    "id": 10000105,
+    "nome": "Ororon",
+    "icone": "UI_AvatarIcon_Olorun",
+    "elemento": "Electric",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113054
+    ],
+    "talentosGood": {
+      "auto": "Spiritvessel Snapshot",
+      "skill": "Night's Sling",
+      "burst": "Dark Voices Echo"
+    }
+  },
+  {
+    "id": 10000106,
+    "nome": "Mavuika",
+    "icone": "UI_AvatarIcon_Mavuika",
+    "elemento": "Fire",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113068
+    ],
+    "talentosGood": {
+      "auto": "Flames Weave Life",
+      "skill": "The Named Moment",
+      "burst": "Hour of Burning Skies"
+    }
+  },
+  {
+    "id": 10000107,
+    "nome": "Citlali",
+    "icone": "UI_AvatarIcon_Citlali",
+    "elemento": "Ice",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113062
+    ],
+    "talentosGood": {
+      "auto": "Shadow-Stealing Spirit Vessel",
+      "skill": "Dawnfrost Darkstar",
+      "burst": "Edict of Entwined Splendor"
+    }
+  },
+  {
+    "id": 10000108,
+    "nome": "Lan Yan",
+    "icone": "UI_AvatarIcon_Lanyan",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113069
+    ],
+    "talentosGood": {
+      "auto": "Black Pheasant Strides on Water",
+      "skill": "Swallow-Wisp Pinion Dance",
+      "burst": "Lustrous Moonrise"
+    }
+  },
+  {
+    "id": 10000109,
+    "nome": "Yumemizuki Mizuki",
+    "icone": "UI_AvatarIcon_Mizuki",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113060
+    ],
+    "talentosGood": {
+      "auto": "Pure Heart, Pure Dreams",
+      "skill": "Aisa Utamakura Pilgrimage",
+      "burst": "Anraku Secret Spring Therapy"
+    }
+  },
+  {
+    "id": 10000110,
+    "nome": "Iansan",
+    "icone": "UI_AvatarIcon_Iansan",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113062
+    ],
+    "talentosGood": {
+      "auto": "Weighted Spike",
+      "skill": "Thunderbolt Rush",
+      "burst": "The Three Principles of Power"
+    }
+  },
+  {
+    "id": 10000111,
+    "nome": "Varesa",
+    "icone": "UI_AvatarIcon_Varesa",
+    "elemento": "Electric",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113070
+    ],
+    "talentosGood": {
+      "auto": "By the Horns",
+      "skill": "Riding the Night-Rainbow",
+      "burst": "Guardian Vent!"
+    }
+  },
+  {
+    "id": 10000112,
+    "nome": "Escoffier",
+    "icone": "UI_AvatarIcon_Escoffier",
+    "elemento": "Ice",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113068
+    ],
+    "talentosGood": {
+      "auto": "Kitchen Skills",
+      "skill": "Low-Temperature Cooking",
+      "burst": "Scoring Cuts"
+    }
+  },
+  {
+    "id": 10000113,
+    "nome": "Ifa",
+    "icone": "UI_AvatarIcon_Ifa",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113074
+    ],
+    "talentosGood": {
+      "auto": "Rite of Dispelling Winds",
+      "skill": "Airborne Disease Prevention",
+      "burst": "Compound Sedation Field"
+    }
+  },
+  {
+    "id": 10000114,
+    "nome": "Skirk",
+    "icone": "UI_AvatarIcon_SkirkNew",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113073
+    ],
+    "talentosGood": {
+      "auto": "Havoc: Sunder",
+      "skill": "Havoc: Warp",
+      "burst": "Havoc: Ruin"
+    }
+  },
+  {
+    "id": 10000115,
+    "nome": "Dahlia",
+    "icone": "UI_AvatarIcon_Dahlia",
+    "elemento": "Water",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113070
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework - Ritual",
+      "skill": "Immersive Ordinance",
+      "burst": "Radiant Psalter"
+    }
+  },
+  {
+    "id": 10000116,
+    "nome": "Ineffa",
+    "icone": "UI_AvatarIcon_Ineffa",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113069
+    ],
+    "talentosGood": {
+      "auto": "Cyclonic Duster",
+      "skill": "Cleaning Mode: Carrier Frequency",
+      "burst": "Supreme Instruction: Cyclonic Exterminator"
+    }
+  },
+  {
+    "id": 10000117,
+    "nome": "Manekin",
+    "icone": "UI_AvatarIcon_MannequinBoy",
+    "elemento": null,
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113069
+    ],
+    "talentosGood": {
+      "auto": "Outlander Arts: Vigilant Watch",
+      "skill": "Punishing Barrage",
+      "burst": "No Entry"
+    }
+  },
+  {
+    "id": 10000118,
+    "nome": "Manekina",
+    "icone": "UI_AvatarIcon_MannequinGirl",
+    "elemento": null,
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113069
+    ],
+    "talentosGood": {
+      "auto": "Outlander Arts: Vigilant Watch",
+      "skill": "Punishing Barrage",
+      "burst": "No Entry"
+    }
+  },
+  {
+    "id": 10000119,
+    "nome": "Lauma",
+    "icone": "UI_AvatarIcon_Lauma",
+    "elemento": "Grass",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113070
+    ],
+    "talentosGood": {
+      "auto": "Peregrination of Linnunrata",
+      "skill": "Runo: Dawnless Rest of Karsikko",
+      "burst": "Runo: All Hearts Become the Beating Moon"
+    }
+  },
+  {
+    "id": 10000120,
+    "nome": "Flins",
+    "icone": "UI_AvatarIcon_Flins",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113075
+    ],
+    "talentosGood": {
+      "auto": "Pocztowy Demonspear",
+      "skill": "Ancient Rite: Arcane Light",
+      "burst": "Ancient Ritual: Cometh the Night"
+    }
+  },
+  {
+    "id": 10000121,
+    "nome": "Aino",
+    "icone": "UI_AvatarIcon_Aino",
+    "elemento": "Water",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 4,
+    "materialIds": [
+      113061
+    ],
+    "talentosGood": {
+      "auto": "Bish-Bash-Bosh Repair",
+      "skill": "Musecatcher",
+      "burst": "Precision Hydronic Cooler"
+    }
+  },
+  {
+    "id": 10000122,
+    "nome": "Nefer",
+    "icone": "UI_AvatarIcon_Nefer",
+    "elemento": "Grass",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113074
+    ],
+    "talentosGood": {
+      "auto": "Striking Serpent",
+      "skill": "Senet Strategy: Dance of a Thousand Nights",
+      "burst": "Sacred Vow: True Eye's Phantasm"
+    }
+  },
+  {
+    "id": 10000123,
+    "nome": "Durin",
+    "icone": "UI_AvatarIcon_Durin",
+    "elemento": "Fire",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113069
+    ],
+    "talentosGood": {
+      "auto": "Radiant Wingslash",
+      "skill": "Binary Form: Convergence and Division",
+      "burst": "Principle of Purity: As the Light Shifts"
+    }
+  },
+  {
+    "id": 10000124,
+    "nome": "Jahoda",
+    "icone": "UI_AvatarIcon_Jahoda",
+    "elemento": "Wind",
+    "arma": "WEAPON_BOW",
+    "rank": 4,
+    "materialIds": [
+      113073
+    ],
+    "talentosGood": {
+      "auto": "Strike While the Arrow's Hot",
+      "skill": "Savvy Strategy: Splitting the Spoils",
+      "burst": "Hidden Aces: Seven Tools of the Hunter"
+    }
+  },
+  {
+    "id": 10000125,
+    "nome": "Columbina",
+    "icone": "UI_AvatarIcon_Columbina",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113081
+    ],
+    "talentosGood": {
+      "auto": "Moondew Cascade",
+      "skill": "Eternal Tides",
+      "burst": "Moonlit Melancholy"
+    }
+  },
+  {
+    "id": 10000126,
+    "nome": "Zibai",
+    "icone": "UI_AvatarIcon_Zibai",
+    "elemento": "Rock",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113075
+    ],
+    "talentosGood": {
+      "auto": "Golden Blade's Petaled Touch",
+      "skill": "Heaven and Earth Made Manifest",
+      "burst": "Tri-Sphere Eminence"
+    }
+  },
+  {
+    "id": 10000127,
+    "nome": "Illuga",
+    "icone": "UI_AvatarIcon_Illuga",
+    "elemento": "Rock",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113068
+    ],
+    "talentosGood": {
+      "auto": "Oathkeeper's Spear",
+      "skill": "Dawnbearing Songbird",
+      "burst": "Shadowless Reflection"
+    }
+  },
+  {
+    "id": 10000128,
+    "nome": "Varka",
+    "icone": "UI_AvatarIcon_Varka",
+    "elemento": "Wind",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113074
+    ],
+    "talentosGood": {
+      "auto": "Favonius Bladework: Dancing Radiance",
+      "skill": "Windbound Execution",
+      "burst": "Northwind Avatar"
+    }
+  },
+  {
+    "id": 10000129,
+    "nome": "Lohen",
+    "icone": "UI_AvatarIcon_Lohen",
+    "elemento": "Ice",
+    "arma": "WEAPON_POLE",
+    "rank": 5,
+    "materialIds": [
+      113073
+    ],
+    "talentosGood": {
+      "auto": "Spear of Favonius — Broken Oath",
+      "skill": "Unforeseen Strike",
+      "burst": "Manifest Judgment"
+    }
+  },
+  {
+    "id": 10000130,
+    "nome": "Linnea",
+    "icone": "UI_AvatarIcon_Linnea",
+    "elemento": "Rock",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113083
+    ],
+    "talentosGood": {
+      "auto": "Capture Protocol",
+      "skill": "Countermeasure: Lumi's Battle Cry!",
+      "burst": "Memo: Survival Guide in Extreme Conditions"
+    }
+  },
+  {
+    "id": 10000131,
+    "nome": "Nicole",
+    "icone": "UI_AvatarIcon_Nicole",
+    "elemento": "Fire",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113087
+    ],
+    "talentosGood": {
+      "auto": "Allegoria",
+      "skill": "Revelation: Uncreated Light",
+      "burst": "Revelation: Ladder of Divine Ascent"
+    }
+  },
+  {
+    "id": 10000132,
+    "nome": "Prune",
+    "icone": "UI_AvatarIcon_Prune",
+    "elemento": "Wind",
+    "arma": "WEAPON_CATALYST",
+    "rank": 4,
+    "materialIds": [
+      113081
+    ],
+    "talentosGood": {
+      "auto": "Badaboom! Hexbuster Hammer",
+      "skill": "Ring-A-Ding-Ding! Hexhunter Chime",
+      "burst": "The Bell Tolls! The Hunt Is On!"
+    }
+  },
+  {
+    "id": 10000133,
+    "nome": "Sandrone",
+    "icone": "UI_AvatarIcon_MarionetteNew",
+    "elemento": "Ice",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113082
+    ],
+    "talentosGood": {
+      "auto": "Formule Phenomenale: Self-Evident Proposition",
+      "skill": "Formule Phenomenale: Differential Analysis",
+      "burst": "Formule Phenomenale: Q.E.D."
+    }
+  },
+  {
+    "id": 10000136,
+    "nome": "Mitya",
+    "icone": "UI_AvatarIcon_Mitya",
+    "elemento": "Electric",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113081
+    ],
+    "talentosGood": {
+      "auto": "Chain Reaction",
+      "skill": "Principle: Variable Detection",
+      "burst": "Analysis: Gradient Theory"
+    }
+  },
+  {
+    "id": 10000137,
+    "nome": "Valeriy",
+    "icone": "UI_AvatarIcon_Valeriy",
+    "elemento": "Electric",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 4,
+    "materialIds": [
+      113087
+    ],
+    "talentosGood": {
+      "auto": "Guard Tactics: Sword and Shield",
+      "skill": "Active Defense: Bastion Charge",
+      "burst": "Focused Fire: Lightning Salvo"
+    }
+  },
+  {
+    "id": 10000140,
+    "nome": "Vodyanitsa",
+    "icone": "UI_AvatarIcon_Vodyanitsa",
+    "elemento": "Water",
+    "arma": "WEAPON_CATALYST",
+    "rank": 5,
+    "materialIds": [
+      113082
+    ],
+    "talentosGood": {
+      "auto": "Psyshkhwe Arietta",
+      "skill": "Rechitativ: Sonorous Dawn",
+      "burst": "Koda: Sink With Thee"
+    }
+  },
+  {
+    "id": 10000143,
+    "nome": "Vesna",
+    "icone": "UI_AvatarIcon_Vesna",
+    "elemento": "Wind",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113089
+    ],
+    "talentosGood": {
+      "auto": "Vila Blade Dance",
+      "skill": "The Art of Victory",
+      "burst": "For the Tsaritsa!"
+    }
+  },
+  {
+    "id": 10000148,
+    "nome": "Alyosha",
+    "icone": "UI_AvatarIcon_Alyosha",
+    "elemento": "Electric",
+    "arma": "WEAPON_POLE",
+    "rank": 4,
+    "materialIds": [
+      113083
+    ],
+    "talentosGood": {
+      "auto": "Skirmishing Spear",
+      "skill": "Thunderbolt Strike",
+      "burst": "Hunter's Advance"
+    }
+  },
+  {
+    "id": 10000150,
+    "nome": "Odette",
+    "icone": "UI_AvatarIcon_Odette",
+    "elemento": "Ice",
+    "arma": "WEAPON_SWORD_ONE_HAND",
+    "rank": 5,
+    "materialIds": [
+      113088
+    ],
+    "talentosGood": {
+      "auto": "Snow Swan Variation",
+      "skill": "Adagio: Phantom Night Dancers",
+      "burst": "Presto: Bluebird Finale"
+    }
+  }
+]
