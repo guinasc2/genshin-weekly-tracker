@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#11131c">
     <title>Drops semanais | Genshin Impact</title>
     <link rel="stylesheet" href="weekly_tracker.css">
-    <script defer src="weekly_tracker.js"></script>
+    <script defer src="weekly_tracker.js?v=3"></script>
 </head>
 <body>
     <header class="page-header">
@@ -70,7 +70,14 @@
                 </div>
                 <section class="panel" aria-labelledby="ranking-title">
                     <h2 id="ranking-title">Ranking de estoque</h2>
-                    <p class="section-note">Estoque / meta total. Chefes com a meta total atingida ficam no fim. Clique em um chefe para editar seus drops.</p>
+                    <div class="filters ranking-controls">
+                        <label for="ranking-order">Ordenar por</label>
+                        <select id="ranking-order">
+                            <option value="pending">Metas pendentes primeiro</option>
+                            <option value="quantity">Menor quantidade em estoque</option>
+                        </select>
+                    </div>
+                    <p class="section-note">Estoque / meta total. Clique em um chefe para editar seus drops.</p>
                     <p id="ranking-empty" class="section-note" role="status" hidden></p>
                     <ol class="ranking-list" id="bosses" role="list"></ol>
                 </section>
@@ -135,6 +142,9 @@
                     <button type="button" id="add-all-preset-characters">Adicionar todos</button>
                 </div>
             </div>
+            <div class="preset-actions">
+                <button type="button" id="add-custom-character">Adicionar personagem genérico</button>
+            </div>
             <p class="section-note">Informe o nível atual de cada talento, sem bônus de constelação.</p>
             <div id="preset-members"></div>
             <p id="preset-status" role="status"></p>
@@ -142,6 +152,50 @@
                 <button type="submit">Salvar preset</button>
                 <button type="button" id="cancel-preset">Cancelar</button>
                 <button type="button" id="delete-preset" hidden>Excluir preset</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="talent-dialog" id="talent-upgrade" aria-labelledby="talent-character-name">
+        <div id="talent-character-portrait" class="preset-portrait"></div>
+        <h2 id="talent-character-name"></h2>
+        <hr>
+        <ul id="talent-upgrade-levels" class="talent-upgrade-levels"></ul>
+        <div class="preset-actions talent-dialog-actions">
+            <button type="button" id="review-talent-upgrade" aria-haspopup="dialog" disabled>Revisar melhorias</button>
+            <button type="button" id="cancel-talent-upgrade">Cancelar</button>
+        </div>
+    </dialog>
+    <dialog class="talent-dialog" id="talent-confirmation" aria-labelledby="talent-confirmation-title">
+        <h2 id="talent-confirmation-title">Confirmar melhorias</h2>
+        <ul id="talent-confirmation-levels" class="talent-confirmation-list" aria-label="Talentos melhorados"></ul>
+        <h3>Drops semanais</h3>
+        <ul id="talent-confirmation-drops" class="talent-confirmation-list"></ul>
+        <p id="talent-confirmation-status" class="stock-shortage" role="status" hidden></p>
+        <div class="preset-actions talent-dialog-actions">
+            <button type="button" id="confirm-talent-upgrade">Confirmar</button>
+            <button type="button" id="back-to-talent-upgrade" autofocus>Voltar</button>
+        </div>
+    </dialog>
+    <dialog id="catalog-review" aria-labelledby="catalog-review-title">
+        <form id="catalog-review-form">
+            <h2 id="catalog-review-title">Algum destes personagens corresponde ao genérico?</h2>
+            <p id="catalog-review-context" class="section-note"></p>
+            <div class="catalog-review-layout">
+                <section class="catalog-review-generic" aria-labelledby="catalog-review-generic-name">
+                    <div id="catalog-review-generic-portrait" class="preset-portrait"></div>
+                    <h3 id="catalog-review-generic-name"></h3>
+                    <p id="catalog-review-material" class="section-note"></p>
+                </section>
+                <fieldset class="catalog-review-options">
+                    <legend>Novos personagens</legend>
+                    <div id="catalog-review-cards"></div>
+                </fieldset>
+            </div>
+            <p id="catalog-review-status" class="stock-shortage" role="status" hidden></p>
+            <div class="preset-actions">
+                <button type="submit" id="replace-custom-character" disabled>Substituir</button>
+                <button type="button" id="defer-catalog-review" autofocus>Revisar depois</button>
+                <button type="button" id="dismiss-catalog-review">Marcar que nenhum corresponde</button>
             </div>
         </form>
     </dialog>

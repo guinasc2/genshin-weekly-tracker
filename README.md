@@ -17,6 +17,8 @@ No ranking, use **Novo preset** para escolher personagens e informar os níveis 
 
 Use o seletor **Estoque** para alternar entre contas. Cada estoque guarda suas quantidades, presets, Viajante e nomes personalizados de chefes. Os dados existentes passam para **Estoque principal**.
 
+Para registrar uma melhoria feita no jogo, clique no nome do personagem na lista do preset ativo e use **+** para subir os talentos. Em **Revisar melhorias**, confira as mudanças de nível e os drops semanais que serão descontados do estoque selecionado. Use **Editar preset** para corrigir níveis registrados.
+
 O backup inclui todos os estoques. Importar um backup com vários estoques adiciona cópias ao seletor. Um backup antigo de estoque único é importado no estoque selecionado.
 
 Para importar um arquivo [GOOD](https://frzyc.github.io/genshin-optimizer/#/doc), selecione o estoque e use **Backup → Importar backup ou GOOD**. O arquivo atualiza as quantidades dos materiais semanais presentes em `materials`. Se houver personagens reconhecidos, o tracker cria e seleciona um novo preset com os níveis de `talent.auto`, `talent.skill` e `talent.burst`. O campo `talentosGood` no catálogo associa essas posições aos nomes dos talentos da Yatta. Armas, artefatos e materiais fora do catálogo semanal são ignorados.

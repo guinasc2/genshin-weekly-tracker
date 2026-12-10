@@ -18,12 +18,16 @@ const legacyMaterials = new Map(Object.entries({
 const bossNameLimit = 80;
 const storageKey = "genshin-weekly-boss-drops-v2";
 const legacyKey = "genshin-weekly-boss-drops-v1";
+const catalogReviewKey = "genshin-weekly-catalog-review";
+const catalogNames = ["chefes-semanais", "materiais", "personagens", "custos-de-talento"];
 const format = new Intl.NumberFormat("pt-BR");
 const byId = id => document.getElementById(id);
 const travelerNames = {
     anemo: "Anemo", cryo: "Cryo", dendro: "Dendro",
     electro: "Electro", geo: "Geo", hydro: "Hydro"
 };
+const customTalents = ["Normal attack", "Skill", "Ultimate"];
+const weeklyTalentCosts = [[7, 1], [8, 1], [9, 2], [10, 2]];
 
 function element(tag, className, content) {
     const node = document.createElement(tag);
@@ -39,6 +43,13 @@ function icon(name) {
     image.addEventListener("error", () => { image.hidden = true; }, { once: true });
     image.src = `https://genshindb.com/icons/${encodeURIComponent(name)}.png`;
     return image;
+}
+
+function characterIcon(character) {
+    if (character.icone) return icon(character.icone);
+    const placeholder = element("span", "custom-character-icon", "?");
+    placeholder.setAttribute("aria-hidden", "true");
+    return placeholder;
 }
 
 function showStatus(message, error = false) {
@@ -70,10 +81,26 @@ function normalizePresets(presets) {
             throw new Error("Preset inválido.");
         }
         ids.add(preset.id);
+        const customCharacters = Object.create(null);
+        const definitions = preset.customCharacters ?? {};
+        if (typeof definitions !== "object" || Array.isArray(definitions)) {
+            throw new Error("Formato de personagens genéricos inválido.");
+        }
+        for (const [id, character] of Object.entries(definitions)) {
+            const name = typeof character?.nome === "string" ? character.nome.trim() : "";
+            if (!/^custom-\d+$/.test(id) || !Object.hasOwn(preset.members, id)
+                || !name || name.length > 80 || !Number.isSafeInteger(character.materialId)
+                || character.materialId < 1) {
+                throw new Error("Personagem genérico inválido.");
+            }
+            customCharacters[id] = { nome: name, materialId: character.materialId };
+        }
         const members = Object.create(null);
         for (const [id, talents] of Object.entries(preset.members)) {
-            if (!/^(?:\d+|viajante-[a-z]+)$/.test(id) || !talents || typeof talents !== "object"
+            const custom = Object.hasOwn(customCharacters, id);
+            if ((!custom && !/^(?:\d+|viajante-[a-z]+)$/.test(id)) || !talents || typeof talents !== "object"
                 || Array.isArray(talents) || Object.keys(talents).length !== 3
+                || (custom && !customTalents.every(talent => Object.hasOwn(talents, talent)))
                 || !Object.entries(talents).every(([skill, level]) =>
                     skill.length > 0 && Number.isInteger(level) && level >= 1 && level <= 10
                 )) {
@@ -81,7 +108,7 @@ function normalizePresets(presets) {
             }
             members[id] = Object.assign(Object.create(null), talents);
         }
-        return { id: preset.id, name, members };
+        return { id: preset.id, name, members, customCharacters };
     });
 }
 
@@ -103,7 +130,7 @@ function normalizeBackup(data) {
             }
             ids.forEach((id, index) => add(id, row[index]));
         }
-        return { version: 2, traveler: "10000005", values, bossNames: Object.create(null), presets: [], activePreset: "" };
+        return { ...emptyStock(), values };
     }
     if (data.version !== 2 || !["10000005", "10000007"].includes(data.traveler)) {
         throw new Error("Formato de backup não reconhecido.");
@@ -125,13 +152,14 @@ function normalizeBackup(data) {
     }
     const presets = normalizePresets(data.presets ?? []);
     const activePreset = presets.some(preset => preset.id === data.activePreset) ? data.activePreset : "";
-    return { version: 2, traveler: data.traveler, values, bossNames, presets, activePreset };
+    const rankingOrder = data.rankingOrder === "quantity" ? "quantity" : "pending";
+    return { version: 2, traveler: data.traveler, values, bossNames, presets, activePreset, rankingOrder };
 }
 
 function emptyStock() {
     return {
         version: 2, traveler: "10000005", values: Object.create(null),
-        bossNames: Object.create(null), presets: [], activePreset: ""
+        bossNames: Object.create(null), presets: [], activePreset: "", rankingOrder: "pending"
     };
 }
 
@@ -164,8 +192,10 @@ function save(state, message = "Estoque salvo neste navegador.") {
     try {
         localStorage.setItem(storageKey, JSON.stringify(state));
         showStatus(message);
+        return true;
     } catch {
         showStatus("Não foi possível salvar neste navegador. Exporte um backup.", true);
+        return false;
     }
 }
 
@@ -193,9 +223,35 @@ function loadStocks() {
 }
 
 async function loadCatalog(name) {
-    const response = await fetch(`dados/${name}.json`);
+    const response = await fetch(`dados/${name}.json`, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Falha ao carregar ${name}.`);
-    return response.json();
+    const bytes = await response.arrayBuffer();
+    return { bytes, rows: JSON.parse(new TextDecoder().decode(bytes)) };
+}
+
+async function catalogVersion(files, manifest) {
+    if (typeof manifest?.versao !== "string" || !/^\d+\.\d+(?:\.\d+)?$/.test(manifest.versao)) return null;
+    const hashes = catalogNames.map(name => manifest.arquivos?.[`${name}.json`]);
+    if (!hashes.every(hash => /^[a-f0-9]{64}$/.test(hash))) return null;
+    const crypto = globalThis.crypto?.subtle;
+    if (!crypto) return manifest.versao;
+
+    const matches = await Promise.all(files.map(async ({ bytes }, index) => {
+        const digest = new Uint8Array(await crypto.digest("SHA-256", bytes));
+        const hash = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
+        return hash === hashes[index];
+    }));
+    return matches.every(Boolean) ? manifest.versao : null;
+}
+
+function loadCatalogReview() {
+    try {
+        const data = JSON.parse(localStorage.getItem(catalogReviewKey));
+        if (typeof data?.version === "string" && Array.isArray(data.ids)) return data;
+    } catch {
+        // O catálogo atual passa a ser a primeira referência.
+    }
+    return null;
 }
 
 function rosterKey(id) {
@@ -268,22 +324,41 @@ function nextPresetId(presets) {
     return String(next);
 }
 
-function aggregateTargets(characters, costs, traveler, members) {
+function aggregateTargets(characters, costs, traveler, preset, previousPreset) {
+    const members = preset?.members;
+    const startingLevels = (previousPreset ?? preset)?.members;
     const roster = new Map(characters.filter(({id}) =>
         travelerMatches(id, traveler) && (!members || Object.hasOwn(members, rosterKey(id)))
     ).map(character => [character.id, character]));
     const targets = new Map();
+    function addTarget(materialId, characterId, amount) {
+        if (!targets.has(materialId)) {
+            targets.set(materialId, { total: 0, byCharacter: new Map() });
+        }
+        const target = targets.get(materialId);
+        target.total += amount;
+        const current = target.byCharacter.get(characterId) ?? 0;
+        target.byCharacter.set(characterId, current + amount);
+    }
+    function includesCost(id, talent, level) {
+        const current = startingLevels?.[id]?.[talent];
+        // A cobrança usa só talentos com um nível de partida já salvo.
+        if (previousPreset && current === undefined) return false;
+        const target = previousPreset ? members?.[id]?.[talent] : 10;
+        return level > (current ?? 1) && level <= target;
+    }
     for (const cost of costs) {
         if (!roster.has(cost.personagemId)) continue;
-        const levels = members?.[rosterKey(cost.personagemId)];
-        if (levels && cost.nivelAlvo <= (levels[cost.nomeTalento] ?? 1)) continue;
-        if (!targets.has(cost.materialId)) {
-            targets.set(cost.materialId, { total: 0, byCharacter: new Map() });
+        if (!includesCost(rosterKey(cost.personagemId), cost.nomeTalento, cost.nivelAlvo)) continue;
+        addTarget(cost.materialId, cost.personagemId, cost.quantidade);
+    }
+    for (const [id, character] of Object.entries(preset?.customCharacters ?? {})) {
+        roster.set(id, { id, ...character });
+        for (const talent of customTalents) {
+            for (const [level, amount] of weeklyTalentCosts) {
+                if (includesCost(id, talent, level)) addTarget(character.materialId, id, amount);
+            }
         }
-        const target = targets.get(cost.materialId);
-        target.total += cost.quantidade;
-        const current = target.byCharacter.get(cost.personagemId) ?? 0;
-        target.byCharacter.set(cost.personagemId, current + cost.quantidade);
     }
     return { roster, targets };
 }
@@ -352,9 +427,12 @@ function downloadBackup(state) {
 }
 
 async function start() {
-    const [bosses, materials, characters, costs] = await Promise.all(
-        ["chefes-semanais", "materiais", "personagens", "custos-de-talento"].map(loadCatalog)
-    );
+    const [files, manifest] = await Promise.all([
+        Promise.all(catalogNames.map(loadCatalog)),
+        loadCatalog("versao").catch(() => null),
+    ]);
+    const [bosses, materials, characters, costs] = files.map(file => file.rows);
+    const version = await catalogVersion(files, manifest?.rows).catch(() => null);
     const inventory = loadStocks();
     const currentStock = () => inventory.stocks.find(stock => stock.id === inventory.activeStock);
     let state = currentStock().data;
@@ -463,6 +541,7 @@ async function start() {
     const filter = byId("boss-filter");
     const traveler = byId("traveler");
     const bossList = byId("bosses");
+    const rankingOrder = byId("ranking-order");
 
     const entryList = byId("entries");
     const editor = byId("drop-editor");
@@ -480,14 +559,18 @@ async function start() {
     const presetMembers = byId("preset-members");
     const characterPreview = byId("preset-character-preview");
     const presetStatus = byId("preset-status");
+    const materialsById = new Map(materials.map(material => [material.id, material]));
+    const customMaterials = [...materials].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
     const talentsByCharacter = new Map();
     for (const {personagemId, nomeTalento} of costs) {
         const key = rosterKey(personagemId);
         if (!talentsByCharacter.has(key)) talentsByCharacter.set(key, new Set());
         talentsByCharacter.get(key).add(nomeTalento);
     }
-    let editingPreset = "";
+    let originalPreset;
+    let editingStock;
     let draft;
+    let customCharacters;
 
     function syncPresetFilter() {
         const all = element("option", "", "Todos os personagens");
@@ -517,6 +600,39 @@ async function start() {
             Object.fromEntries([...talentsByCharacter.get(id)].map(talent => [talent, 1])));
     }
 
+    function renderCustomCharacterFields(content, character) {
+        const nameLabel = element("label", "custom-character-field", "Nome do personagem");
+        const name = element("input");
+        name.type = "text";
+        name.required = true;
+        name.maxLength = 80;
+        name.pattern = ".*\\S.*";
+        name.value = character.nome;
+        name.addEventListener("input", () => { character.nome = name.value.trim(); });
+        nameLabel.append(name);
+
+        const materialLabel = element("label", "custom-character-field", "Material semanal");
+        const material = element("select");
+        material.required = true;
+        const placeholder = element("option", "", "Selecione um material");
+        placeholder.value = "";
+        material.append(placeholder);
+        for (const {id, nome} of customMaterials) {
+            const option = element("option", "", nome);
+            option.value = id;
+            material.append(option);
+        }
+        if (character.materialId && !customMaterials.some(({id}) => id === character.materialId)) {
+            const option = element("option", "", "Material indisponível no catálogo (" + character.materialId + ")");
+            option.value = character.materialId;
+            material.append(option);
+        }
+        material.value = String(character.materialId || "");
+        material.addEventListener("change", () => { character.materialId = Number(material.value); });
+        materialLabel.append(material);
+        content.append(nameLabel, materialLabel);
+    }
+
     function renderPresetMembers() {
         const roster = presetRoster();
         const available = availablePresetMembers(roster);
@@ -537,16 +653,19 @@ async function start() {
 
         for (const [id, levels] of Object.entries(draft)) {
             const character = roster.get(id);
-            const name = character ? characterLabel(character) : id;
+            const custom = customCharacters[id];
+            const name = custom ? "Personagem genérico" : character ? characterLabel(character) : id;
             const group = element("article", "preset-member");
             const portrait = element("div", "preset-portrait");
-            if (character?.icone) portrait.append(icon(character.icone));
+            if (custom || character) portrait.append(characterIcon(custom ?? character));
 
             const content = element("div", "preset-member-content");
             content.append(element("h3", "", name));
+            if (custom) renderCustomCharacterFields(content, custom);
             const talents = element("fieldset", "preset-talents");
             talents.append(element("legend", "", "Talentos"));
-            for (const talent of talentsByCharacter.get(id) ?? Object.keys(levels)) {
+            const talentNames = custom ? customTalents : talentsByCharacter.get(id) ?? Object.keys(levels);
+            for (const talent of talentNames) {
                 const label = element("label", "", talent);
                 const select = element("select");
                 for (let level = 1; level <= 10; level++) {
@@ -563,6 +682,7 @@ async function start() {
             remove.type = "button";
             remove.addEventListener("click", () => {
                 delete draft[id];
+                delete customCharacters[id];
                 renderPresetMembers();
                 presetCharacter.focus();
             });
@@ -573,10 +693,14 @@ async function start() {
     }
 
     function openPreset(preset) {
-        editingPreset = preset?.id ?? "";
-        byId("delete-preset").hidden = !editingPreset;
+        originalPreset = preset;
+        editingStock = state;
+        byId("delete-preset").hidden = !preset;
         draft = Object.fromEntries(Object.entries(preset?.members ?? {}).map(([id, levels]) =>
             [id, Object.assign(Object.create(null), levels)]
+        ));
+        customCharacters = Object.fromEntries(Object.entries(preset?.customCharacters ?? {}).map(([id, character]) =>
+            [id, { ...character }]
         ));
         presetName.value = preset?.name ?? "";
         presetStatus.textContent = "";
@@ -591,7 +715,7 @@ async function start() {
     });
     byId("cancel-preset").addEventListener("click", () => presetDialog.close());
     byId("delete-preset").addEventListener("click", () => {
-        const preset = state.presets.find(item => item.id === editingPreset);
+        const preset = state === editingStock && state.presets.find(item => item === originalPreset);
         if (!preset || !window.confirm(`Excluir o preset “${preset.name}”?`)) return;
 
         state.presets = state.presets.filter(item => item.id !== preset.id);
@@ -627,16 +751,30 @@ async function start() {
             : `${format.format(available.length)} personagens adicionados.`;
         presetCharacter.focus();
     });
+    byId("add-custom-character").addEventListener("click", () => {
+        let next = Object.keys(customCharacters).length + 1;
+        while (Object.hasOwn(customCharacters, "custom-" + next)) next++;
+        const id = "custom-" + next;
+        customCharacters[id] = { nome: "", materialId: 0 };
+        draft[id] = Object.fromEntries(customTalents.map(talent => [talent, 1]));
+        presetStatus.textContent = "";
+        renderPresetMembers();
+        presetMembers.lastElementChild?.querySelector("input")?.focus();
+    });
     byId("preset-form").addEventListener("submit", event => {
         event.preventDefault();
+        if (state !== editingStock || (originalPreset && !state.presets.includes(originalPreset))) {
+            presetStatus.textContent = "O estoque ou preset em edição mudou. Feche o modal e abra o preset novamente.";
+            return;
+        }
         const name = presetName.value.trim();
         if (!name || !Object.keys(draft).length) {
             presetStatus.textContent = "Informe um nome e adicione pelo menos um personagem.";
             return;
         }
-        const id = editingPreset || nextPresetId(state.presets);
-        const updated = { id, name, members: draft };
-        state.presets = editingPreset
+        const id = originalPreset?.id ?? nextPresetId(state.presets);
+        const updated = { id, name, members: draft, customCharacters };
+        state.presets = originalPreset
             ? state.presets.map(preset => preset.id === id ? updated : preset)
             : [...state.presets, updated];
         state.activePreset = id;
@@ -692,13 +830,14 @@ async function start() {
     });
 
     function rankBosses() {
+        const pendingFirst = state.rankingOrder === "pending";
         const ordered = [...cards.values()].map(entry => {
             const total = entry.drops.reduce((sum, {id}) => sum + (state.values[id] ?? 0), 0);
             const target = entry.drops.reduce((sum, {id}) => sum + (plan.targets.get(id)?.total ?? 0), 0);
             const hidden = (filter.value !== "" && filter.value !== String(entry.option.value))
                 || (Boolean(state.activePreset) && !target);
             return { ...entry, total, target, hidden, reachedTarget: total >= target };
-        }).sort((a, b) => Number(a.reachedTarget) - Number(b.reachedTarget)
+        }).sort((a, b) => (pendingFirst ? Number(a.reachedTarget) - Number(b.reachedTarget) : 0)
             || a.total - b.total || a.name.localeCompare(b.name, "pt-BR"));
         let place = 0;
         ordered.forEach(({card, count, total, target, drops, counts, hidden, reachedTarget}, index) => {
@@ -708,8 +847,9 @@ async function start() {
             counts.forEach((amount, i) => {
                 amount.textContent = format.format(state.values[drops[i].id] ?? 0);
             });
-            if (!hidden && !reachedTarget) place++;
-            card.dataset.place = !hidden && !reachedTarget && place <= 3 ? place : "";
+            const ranked = !hidden && (!pendingFirst || !reachedTarget);
+            if (ranked) place++;
+            card.dataset.place = ranked && place <= 3 ? place : "";
             const current = bossList.children[index];
             if (current !== card) bossList.insertBefore(card, current ?? null);
         });
@@ -755,19 +895,137 @@ async function start() {
         persist();
     }
 
+    const upgradeDialog = byId("talent-upgrade");
+    const reviewUpgrade = byId("review-talent-upgrade");
+    const confirmationDialog = byId("talent-confirmation");
+    const confirmUpgrade = byId("confirm-talent-upgrade");
+    const presetRosterList = byId("preset-roster");
+    let talentUpgrade;
+
+    function openTalentUpgrade(preset, character, talentNames) {
+        const key = rosterKey(character.id);
+        const levels = Object.fromEntries(talentNames.map(talent => [talent, preset.members[key][talent] ?? 1]));
+        const nextLevels = { ...levels };
+        talentUpgrade = { stock: state, traveler: state.traveler, preset, key, levels, nextLevels };
+        byId("talent-character-name").textContent = characterLabel(character);
+        byId("talent-character-portrait").replaceChildren(characterIcon(character));
+        reviewUpgrade.disabled = true;
+        byId("talent-upgrade-levels").replaceChildren(...talentNames.map(talent => {
+            const level = levels[talent];
+            const row = element("li");
+            const amount = element("output", "", level);
+            amount.setAttribute("aria-label", `Nível de ${talent}`);
+            const controls = element("div", "talent-level-actions");
+            const decrease = element("button", "", "−");
+            decrease.type = "button";
+            decrease.setAttribute("aria-label", `Diminuir nível planejado de ${talent}`);
+            decrease.hidden = true;
+            const increase = element("button", "", "+");
+            increase.type = "button";
+            increase.setAttribute("aria-label", `Aumentar nível de ${talent}`);
+            increase.disabled = level >= 10;
+
+            function updateLevel(change) {
+                const nextLevel = nextLevels[talent] + change;
+                if (nextLevel < level || nextLevel > 10) return;
+                nextLevels[talent] = nextLevel;
+                const pending = nextLevel > level;
+                amount.textContent = pending ? `${level} → ${nextLevel}` : String(level);
+                reviewUpgrade.disabled = !talentNames.some(name => nextLevels[name] > levels[name]);
+
+                const focused = document.activeElement;
+                decrease.hidden = !pending;
+                increase.disabled = nextLevel === 10;
+                if (!pending && focused === decrease) increase.focus();
+                if (increase.disabled && focused === increase) decrease.focus();
+            }
+            decrease.addEventListener("click", () => updateLevel(-1));
+            increase.addEventListener("click", () => updateLevel(1));
+            controls.append(decrease, increase);
+            row.append(element("span", "", talent), amount, controls);
+            return row;
+        }));
+        upgradeDialog.showModal();
+    }
+
+    function renderTalentConfirmation() {
+        const { stock, traveler, preset, key, levels, nextLevels } = talentUpgrade;
+        const custom = preset.customCharacters?.[key];
+        const { targets } = aggregateTargets(characters, costs, traveler, {
+            members: { [key]: nextLevels },
+            customCharacters: custom ? { [key]: custom } : undefined,
+        }, { members: { [key]: levels } });
+        const spending = [...targets].map(([id, { total }]) => {
+            const material = materialsById.get(id);
+            return {
+                id, total, remaining: (stock.values[id] ?? 0) - total,
+                name: material?.nome ?? `Material ${id}`, image: material?.icone,
+            };
+        }).sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+        byId("talent-confirmation-levels").replaceChildren(...Object.keys(levels)
+            .filter(talent => levels[talent] < nextLevels[talent])
+            .map(talent => element("li", "", `${talent} · ${levels[talent]} → ${nextLevels[talent]}`)));
+        byId("talent-confirmation-drops").replaceChildren(...(spending.length ? spending.map(item => {
+            const shortage = item.remaining < 0 ? ` (faltam ${format.format(-item.remaining)})` : "";
+            const drop = element("li", shortage ? "talent-confirmation-drop stock-shortage" : "talent-confirmation-drop");
+            if (item.image) drop.append(icon(item.image));
+            drop.append(element("span", "", `${format.format(item.total)} × ${item.name}${shortage}`));
+            return drop;
+        }) : [element("li", "", "0 drops necessários")]));
+
+        const current = state === stock && state.traveler === traveler
+            && state.activePreset === preset.id && state.presets.includes(preset);
+        const status = byId("talent-confirmation-status");
+        status.hidden = current;
+        status.textContent = current ? "" : "O estoque ou preset mudou. Abra o personagem novamente.";
+        confirmUpgrade.disabled = !current || spending.some(item => item.remaining < 0);
+        return spending;
+    }
+
+    byId("cancel-talent-upgrade").addEventListener("click", () => upgradeDialog.close());
+    reviewUpgrade.addEventListener("click", () => {
+        renderTalentConfirmation();
+        confirmationDialog.showModal();
+    });
+    byId("back-to-talent-upgrade").addEventListener("click", () => confirmationDialog.close());
+    confirmUpgrade.addEventListener("click", () => {
+        if (!confirmationDialog.open) return;
+        const spending = renderTalentConfirmation();
+        if (confirmUpgrade.disabled) return;
+
+        const { preset, key, nextLevels } = talentUpgrade;
+        for (const { id, remaining } of spending) {
+            if (remaining) state.values[id] = remaining;
+            else delete state.values[id];
+        }
+        state.presets = state.presets.map(item => item === preset
+            ? { ...preset, members: { ...preset.members, [key]: nextLevels } }
+            : item);
+        confirmationDialog.close();
+        upgradeDialog.close();
+        populateStock();
+        persist(spending.length ? "Talentos atualizados e drops descontados." : "Talentos atualizados.");
+        presetRosterList.querySelector(`[data-character-id="${key}"]`)?.focus();
+    });
+
     function renderPresetRoster(preset) {
-        const list = byId("preset-roster");
         byId("preset-summary").textContent = preset?.name ?? "Todos os personagens";
-        list.hidden = !preset;
+        presetRosterList.hidden = !preset;
         const members = preset ? [...plan.roster.values()] : [];
         members.sort((a, b) => characterLabel(a).localeCompare(characterLabel(b), "pt-BR"));
-        list.replaceChildren(...members.map(character => {
+        presetRosterList.replaceChildren(...members.map(character => {
             const key = rosterKey(character.id);
             const levels = preset.members[key];
             const item = element("li", "preset-roster-member");
-            const name = element("span", "preset-roster-name", characterLabel(character));
+            const name = element("button", "preset-roster-name", characterLabel(character));
+            name.type = "button";
+            name.dataset.characterId = key;
+            name.setAttribute("aria-haspopup", "dialog");
             const stats = element("span", "preset-roster-levels");
-            for (const talent of talentsByCharacter.get(key) ?? Object.keys(levels)) {
+            const talentNames = Object.hasOwn(preset.customCharacters ?? {}, key)
+                ? customTalents : talentsByCharacter.get(key) ?? Object.keys(levels);
+            name.addEventListener("click", () => openTalentUpgrade(preset, character, [...talentNames]));
+            for (const talent of talentNames) {
                 const level = levels[talent] ?? 1;
                 const badge = element("span", "preset-roster-level");
                 badge.title = `${talent} · nível ${level}`;
@@ -775,14 +1033,14 @@ async function start() {
                     document.createTextNode(String(level)));
                 stats.append(badge);
             }
-            item.append(icon(character.icone), name, stats);
+            item.append(characterIcon(character), name, stats);
             return item;
         }));
     }
 
     function refreshTargets() {
         const preset = state.presets.find(item => item.id === state.activePreset);
-        plan = aggregateTargets(characters, costs, state.traveler, preset?.members);
+        plan = aggregateTargets(characters, costs, state.traveler, preset);
         renderPresetRoster(preset);
         byId("character-count").textContent = format.format(plan.roster.size);
         const total = [...plan.targets.values()].reduce((sum, target) => sum + target.total, 0);
@@ -808,6 +1066,7 @@ async function start() {
 
     function populateStock() {
         traveler.value = state.traveler;
+        rankingOrder.value = state.rankingOrder;
         refreshBossNames();
         syncPresetFilter();
         for (const [id, entries] of rows) {
@@ -817,6 +1076,140 @@ async function start() {
             }
         }
         refreshTargets();
+    }
+
+    function reviewCustomCharacters() {
+        if (!version) return;
+        const previous = loadCatalogReview();
+        const knownIds = new Set(previous?.ids);
+        const ids = characters.map(character => String(character.id));
+        const releaseAdditions = manifest?.rows.personagensAdicionados;
+        // Recupera uma atualização já carregada antes de o navegador registrar a revisão.
+        const canRecover = !previous?.releaseChecked && Array.isArray(releaseAdditions);
+        const addedIds = previous && previous.version !== version
+            ? ids.filter(id => !knownIds.has(id))
+            : (canRecover ? releaseAdditions.map(String) : []);
+        const currentCharacters = new Map(characters.map(character => [String(character.id), character]));
+        const pending = Object.create(null);
+        const queue = [];
+        for (const stock of inventory.stocks) {
+            for (const preset of stock.data.presets) {
+                for (const [id, generic] of Object.entries(preset.customCharacters ?? {})) {
+                    const key = JSON.stringify([stock.id, preset.id, id, generic.nome, generic.materialId]);
+                    const saved = previous?.pending?.[key];
+                    const candidates = [...new Set([...(Array.isArray(saved) ? saved : []), ...addedIds])];
+                    if (candidates.length) {
+                        pending[key] = candidates;
+                        queue.push({ stock, presetId: preset.id, id, key });
+                    }
+                }
+            }
+        }
+
+        function rememberReview() {
+            try {
+                localStorage.setItem(catalogReviewKey, JSON.stringify({ version, ids, pending, releaseChecked: true }));
+            } catch {
+                showStatus("Não foi possível salvar o histórico de revisão do catálogo.", true);
+            }
+        }
+        if (!queue.length) {
+            rememberReview();
+            return;
+        }
+
+        const dialog = byId("catalog-review");
+        const replace = byId("replace-custom-character");
+        const defer = byId("defer-catalog-review");
+        const reviewStatus = byId("catalog-review-status");
+        let review;
+        let selected;
+
+        function candidatesFor(entry, preset) {
+            if (!preset?.customCharacters?.[entry.id]) return [];
+            return pending[entry.key].map(id => currentCharacters.get(id)).filter(character =>
+                character && travelerMatches(character.id, entry.stock.data.traveler)
+                && talentsByCharacter.get(rosterKey(character.id))?.size === 3
+                && !Object.hasOwn(preset.members, rosterKey(character.id))
+            ).sort((a, b) => characterLabel(a).localeCompare(characterLabel(b), "pt-BR"));
+        }
+
+        function showNextReview() {
+            while (queue.length) {
+                review = queue.shift();
+                const preset = review.stock.data.presets.find(item => item.id === review.presetId);
+                const options = candidatesFor(review, preset);
+                if (!options.length) {
+                    delete pending[review.key];
+                    continue;
+                }
+                pending[review.key] = options.map(character => String(character.id));
+                const generic = preset.customCharacters[review.id];
+                byId("catalog-review-context").textContent = `${review.stock.name} · ${preset.name}`;
+                byId("catalog-review-generic-name").textContent = generic.nome;
+                byId("catalog-review-generic-portrait").replaceChildren(characterIcon(generic));
+                byId("catalog-review-material").textContent = materialsById.get(generic.materialId)?.nome ?? "";
+                selected = null;
+                replace.disabled = true;
+                reviewStatus.hidden = true;
+                byId("catalog-review-cards").replaceChildren(...options.map(character => {
+                    const card = element("label", "catalog-review-card");
+                    const choice = element("input", "visually-hidden");
+                    choice.type = "radio";
+                    choice.name = "catalog-character";
+                    choice.value = String(character.id);
+                    choice.addEventListener("change", () => {
+                        selected = character;
+                        replace.disabled = false;
+                    });
+                    const portrait = element("span", "preset-portrait");
+                    portrait.append(characterIcon(character));
+                    card.append(choice, portrait, element("span", "", characterLabel(character)));
+                    return card;
+                }));
+                rememberReview();
+                if (dialog.open) defer.focus();
+                else dialog.showModal();
+                return;
+            }
+            rememberReview();
+            if (dialog.open) dialog.close();
+        }
+
+        function finishReview() {
+            delete pending[review.key];
+            showNextReview();
+        }
+
+        defer.addEventListener("click", () => dialog.close());
+        byId("dismiss-catalog-review").addEventListener("click", finishReview);
+        byId("catalog-review-form").addEventListener("submit", event => {
+            event.preventDefault();
+            if (!dialog.open || !selected) return;
+            const { stock, presetId, id } = review;
+            const presets = stock.data.presets;
+            const preset = presets.find(item => item.id === presetId);
+            if (!candidatesFor(review, preset).includes(selected)) {
+                showNextReview();
+                return;
+            }
+            const officialId = rosterKey(selected.id);
+            const members = { ...preset.members };
+            const customCharacters = { ...preset.customCharacters };
+            delete members[id];
+            delete customCharacters[id];
+            members[officialId] = Object.fromEntries([...talentsByCharacter.get(officialId)].map(talent => [talent, 1]));
+            stock.data.presets = presets.map(item => item === preset ? { ...preset, members, customCharacters } : item);
+            if (!persist("Personagem substituído com talentos no nível 1.")) {
+                stock.data.presets = presets;
+                reviewStatus.textContent = "Não foi possível salvar a substituição neste navegador.";
+                reviewStatus.hidden = false;
+                return;
+            }
+            if (stock.data === state) refreshTargets();
+            finishReview();
+        });
+        showNextReview();
     }
 
     function openEditor(boss, drops, trigger) {
@@ -896,6 +1289,11 @@ async function start() {
     }
     syncStockFilter();
     populateStock();
+    rankingOrder.addEventListener("change", () => {
+        state.rankingOrder = rankingOrder.value;
+        rankBosses();
+        persist("Ordenação do ranking salva.");
+    });
     filter.addEventListener("change", () => {
         for (const [id, { entry }] of cards) {
             entry.hidden = filter.value !== "" && filter.value !== id;
@@ -964,6 +1362,7 @@ async function start() {
     byId("export-backup").disabled = false;
     byId("import-backup").disabled = false;
     byId("dashboard").hidden = false;
+    reviewCustomCharacters();
 }
 
 start().catch(error => {
