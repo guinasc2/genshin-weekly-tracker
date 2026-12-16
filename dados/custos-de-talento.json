@@ -12864,6 +12864,102 @@
     "quantidade": 2
   },
   {
+    "personagemId": 10000147,
+    "talentoId": 11471,
+    "nomeTalento": "Canon of Cleanliness",
+    "nivelAlvo": 7,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11471,
+    "nomeTalento": "Canon of Cleanliness",
+    "nivelAlvo": 8,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11471,
+    "nomeTalento": "Canon of Cleanliness",
+    "nivelAlvo": 9,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11471,
+    "nomeTalento": "Canon of Cleanliness",
+    "nivelAlvo": 10,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11472,
+    "nomeTalento": "Scouring Anchor",
+    "nivelAlvo": 7,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11472,
+    "nomeTalento": "Scouring Anchor",
+    "nivelAlvo": 8,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11472,
+    "nomeTalento": "Scouring Anchor",
+    "nivelAlvo": 9,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11472,
+    "nomeTalento": "Scouring Anchor",
+    "nivelAlvo": 10,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11475,
+    "nomeTalento": "Rite to Cleanse the World",
+    "nivelAlvo": 7,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11475,
+    "nomeTalento": "Rite to Cleanse the World",
+    "nivelAlvo": 8,
+    "materialId": 113088,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11475,
+    "nomeTalento": "Rite to Cleanse the World",
+    "nivelAlvo": 9,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000147,
+    "talentoId": 11475,
+    "nomeTalento": "Rite to Cleanse the World",
+    "nivelAlvo": 10,
+    "materialId": 113088,
+    "quantidade": 2
+  },
+  {
     "personagemId": 10000148,
     "talentoId": 11481,
     "nomeTalento": "Skirmishing Spear",
@@ -12957,6 +13053,102 @@
     "nomeTalento": "Hunter's Advance",
     "nivelAlvo": 10,
     "materialId": 113083,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11491,
+    "nomeTalento": "The Dawn Beyond the Everwinter",
+    "nivelAlvo": 7,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11491,
+    "nomeTalento": "The Dawn Beyond the Everwinter",
+    "nivelAlvo": 8,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11491,
+    "nomeTalento": "The Dawn Beyond the Everwinter",
+    "nivelAlvo": 9,
+    "materialId": 113095,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11491,
+    "nomeTalento": "The Dawn Beyond the Everwinter",
+    "nivelAlvo": 10,
+    "materialId": 113095,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11492,
+    "nomeTalento": "Polestar's Divine Judgment",
+    "nivelAlvo": 7,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11492,
+    "nomeTalento": "Polestar's Divine Judgment",
+    "nivelAlvo": 8,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11492,
+    "nomeTalento": "Polestar's Divine Judgment",
+    "nivelAlvo": 9,
+    "materialId": 113095,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11492,
+    "nomeTalento": "Polestar's Divine Judgment",
+    "nivelAlvo": 10,
+    "materialId": 113095,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11495,
+    "nomeTalento": "To the New World",
+    "nivelAlvo": 7,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11495,
+    "nomeTalento": "To the New World",
+    "nivelAlvo": 8,
+    "materialId": 113095,
+    "quantidade": 1
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11495,
+    "nomeTalento": "To the New World",
+    "nivelAlvo": 9,
+    "materialId": 113095,
+    "quantidade": 2
+  },
+  {
+    "personagemId": 10000149,
+    "talentoId": 11495,
+    "nomeTalento": "To the New World",
+    "nivelAlvo": 10,
+    "materialId": 113095,
     "quantidade": 2
   },
   {

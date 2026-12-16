@@ -68,5 +68,10 @@
     "id": 29150101,
     "nome": "Il Dottore",
     "icone": "UI_MonsterIcon_DrData"
+  },
+  {
+    "id": 29170101,
+    "nome": "Matrix of Eternally Transcendent Algorithms",
+    "icone": "UI_MonsterIcon_Metatron"
   }
 ]

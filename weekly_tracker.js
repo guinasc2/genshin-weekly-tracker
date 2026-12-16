@@ -40,8 +40,13 @@ function icon(name) {
     const image = element("img");
     image.alt = "";
     image.loading = "lazy";
-    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
-    image.src = `https://genshindb.com/icons/${encodeURIComponent(name)}.png`;
+    const filename = `${encodeURIComponent(name)}.png`;
+    const directory = name.startsWith("UI_MonsterIcon_") ? "monster/" : "";
+    image.addEventListener("error", () => {
+        image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+        image.src = `https://genshindb.com/icons/${filename}`;
+    }, { once: true });
+    image.src = `https://gi.yatta.moe/assets/UI/${directory}${filename}`;
     return image;
 }
 
@@ -665,16 +670,18 @@ async function start() {
             const talents = element("fieldset", "preset-talents");
             talents.append(element("legend", "", "Talentos"));
             const talentNames = custom ? customTalents : talentsByCharacter.get(id) ?? Object.keys(levels);
+            const fixedLevels = custom && !Object.hasOwn(originalPreset?.customCharacters ?? {}, id);
             for (const talent of talentNames) {
                 const label = element("label", "", talent);
                 const select = element("select");
-                for (let level = 1; level <= 10; level++) {
+                select.disabled = Boolean(fixedLevels);
+                for (let level = 1; level <= (fixedLevels ? 1 : 10); level++) {
                     const option = element("option", "", level);
                     option.value = String(level);
                     select.append(option);
                 }
                 select.value = String(levels[talent] ?? 1);
-                select.addEventListener("change", () => { levels[talent] = Number(select.value); });
+                if (!fixedLevels) select.addEventListener("change", () => { levels[talent] = Number(select.value); });
                 label.prepend(select);
                 talents.append(label);
             }
@@ -753,7 +760,9 @@ async function start() {
     });
     byId("add-custom-character").addEventListener("click", () => {
         let next = Object.keys(customCharacters).length + 1;
-        while (Object.hasOwn(customCharacters, "custom-" + next)) next++;
+        const savedCharacters = originalPreset?.customCharacters ?? {};
+        while (Object.hasOwn(customCharacters, "custom-" + next)
+            || Object.hasOwn(savedCharacters, "custom-" + next)) next++;
         const id = "custom-" + next;
         customCharacters[id] = { nome: "", materialId: 0 };
         draft[id] = Object.fromEntries(customTalents.map(talent => [talent, 1]));

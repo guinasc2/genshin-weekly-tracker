@@ -2146,6 +2146,22 @@
     }
   },
   {
+    "id": 10000147,
+    "nome": "Danica",
+    "icone": "UI_AvatarIcon_Danica",
+    "elemento": "Electric",
+    "arma": "WEAPON_CLAYMORE",
+    "rank": 5,
+    "materialIds": [
+      113088
+    ],
+    "talentosGood": {
+      "auto": "Canon of Cleanliness",
+      "skill": "Scouring Anchor",
+      "burst": "Rite to Cleanse the World"
+    }
+  },
+  {
     "id": 10000148,
     "nome": "Alyosha",
     "icone": "UI_AvatarIcon_Alyosha",
@@ -2159,6 +2175,22 @@
       "auto": "Skirmishing Spear",
       "skill": "Thunderbolt Strike",
       "burst": "Hunter's Advance"
+    }
+  },
+  {
+    "id": 10000149,
+    "nome": "Anastasya",
+    "icone": "UI_AvatarIcon_Anastasya",
+    "elemento": "Ice",
+    "arma": "WEAPON_BOW",
+    "rank": 5,
+    "materialIds": [
+      113095
+    ],
+    "talentosGood": {
+      "auto": "The Dawn Beyond the Everwinter",
+      "skill": "Polestar's Divine Judgment",
+      "burst": "To the New World"
     }
   },
   {

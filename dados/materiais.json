@@ -586,5 +586,47 @@
         "evidencia": "Il Dottore"
       }
     ]
+  },
+  {
+    "id": 113094,
+    "nome": "Effulgent Illusion's Armor",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113094",
+    "drops": [
+      {
+        "chefeId": 29170101,
+        "origem": "droppedBy",
+        "evidencia": "Matrix of Eternally Transcendent Algorithms"
+      }
+    ]
+  },
+  {
+    "id": 113095,
+    "nome": "Effulgent Illusion's Crown",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113095",
+    "drops": [
+      {
+        "chefeId": 29170101,
+        "origem": "droppedBy",
+        "evidencia": "Matrix of Eternally Transcendent Algorithms"
+      }
+    ]
+  },
+  {
+    "id": 113096,
+    "nome": "Effulgent Illusion's Essence",
+    "tipo": "Character Level-Up Material",
+    "rank": 5,
+    "icone": "UI_ItemIcon_113096",
+    "drops": [
+      {
+        "chefeId": 29170101,
+        "origem": "droppedBy",
+        "evidencia": "Matrix of Eternally Transcendent Algorithms"
+      }
+    ]
   }
 ]

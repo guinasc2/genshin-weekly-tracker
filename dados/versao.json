@@ -1,10 +1,13 @@
 {
-  "versao": "7.2",
+  "versao": "7.3",
   "arquivos": {
-    "chefes-semanais.json": "9483102fd5f060463b3e8dcaf27c7de42c9a2af1d2d6bdab715c8e7c57e896ae",
-    "materiais.json": "b1987efa7ba1950fca4fbe27aa542823db8ac7df95efe5ed05c0d532ce7f45ad",
-    "personagens.json": "18f5c4488ebb5cb004f4217468474356399f72456c8958bfe372a08ce33b3929",
-    "custos-de-talento.json": "ba35a57c37815d025d944e11784f4a8c82de2eff8821e6b57b3c756ad4f3636d"
+    "chefes-semanais.json": "50cdeb1da62e6e853689d919578e2dcf4935cb447ba5b7b7617a70455ecbb1c5",
+    "materiais.json": "6aa6f9cc6502e9c2aa8840765e3897b1b82c1352f4ac2d27ca4703189ec6e32f",
+    "personagens.json": "43e0cfbc1ff849674641b9310b43540e1db53a96c412016f17db1ffbce338b7e",
+    "custos-de-talento.json": "83314c0bfaabeccef2e9c63fac6238a728640fd3c883e00efaa11495de07f18d"
   },
-  "personagensAdicionados": []
+  "personagensAdicionados": [
+    "10000147",
+    "10000149"
+  ]
 }
